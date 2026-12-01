@@ -45,14 +45,17 @@ function loadData(){
   sb.from('reviews').select('name,rating,comment,created_at').eq('visible',true).order('created_at',{ascending:false}).limit(30)
  ]).then(function(r){
   if(!r[0].error&&r[0].data&&r[0].data.length){S.products=r[0].data.sort(function(x,y){return CATORDER.indexOf(x.cat)-CATORDER.indexOf(y.cat)||x.sort-y.sort||x.id-y.id});S.live=true}
-  if(!r[1].error)S.offers=r[1].data||[];
+  if(!r[1].error)S.offers=liveOffers(r[1].data);
   renderTables(r[2].error?[]:r[2].data);renderReviews(r[3].error?[]:r[3].data)
  }).catch(function(){})}
  return p.then(function(){
-  if(!S.products.length){S.products=FALLBACK.map(function(f){return {id:f[0],cat:f[1],name:f[2],price:f[3],discountable:f[1]!=='food'}});S.offers=[{id:0,title:'عرض الافتتاح',body:'خصم 10% على جميع المشروبات',percent:10,apply_to:'drinks'}]}
+  if(!S.products.length){S.products=FALLBACK.map(function(f){return {id:f[0],cat:f[1],name:f[2],price:f[3],discountable:f[1]!=='food'}})}
   S.cart=S.cart.filter(function(i){return S.products.some(function(p){return p.id===i.id})});
   renderChips();renderMenu();renderOffers();renderCart()})}
 
+function liveOffers(d){var t=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});return (d||[]).filter(function(o){return !o.ends_on||o.ends_on>=t})}
+function refreshOffers(){if(!sb)return;sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null).then(function(r){if(r.error)return;var n=liveOffers(r.data);if(JSON.stringify(n)!==JSON.stringify(S.offers)){S.offers=n;renderOffers();renderMenu();renderCart()}})}
+setInterval(refreshOffers,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshOffers()});
 /* menu */
 function renderChips(){var c=$('#chips');var counts={all:S.products.length};S.products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1});
  var h='<button class="chip'+(S.cat==='all'?' on':'')+'" data-c="all" role="tab">الكل<small>'+counts.all+'</small></button>';
@@ -154,7 +157,13 @@ $('#bookForm').addEventListener('submit',function(e){e.preventDefault();var f=e.
   var bk=r.data;err.className='err ok';err.textContent='وصل طلب الحجز ✓ رقمه '+bk.code+' - '+bk.bdate+' الساعة '+bk.btime+' لـ '+bk.party+' أفراد. الكافيه هيراجعه ويرد عليك.';f.notes.value='';toast('تم إرسال طلب الحجز')}).catch(function(x){b.disabled=false;err.textContent=msg(x)})});
 
 /* offers / tables / reviews */
-function renderOffers(){var l=$('#offerList');l.innerHTML=S.offers.map(function(o){return '<div class="oc"><b class="pc2">'+o.percent+'%</b><div><h3>'+esc(o.title)+'</h3><p>'+esc(o.body||'')+'</p>'+(o.ends_on?'<small>لحد '+esc(o.ends_on)+'</small>':'')+'</div></div>'}).join('')||'<p class="empty">مفيش عروض دلوقتي.</p>'}
+function renderOffers(){var l=$('#offerList'),has=S.offers.length>0;
+ l.innerHTML=S.offers.map(function(o){return '<div class="oc"><b class="pc2">'+o.percent+'%</b><div><h3>'+esc(o.title)+'</h3><p>'+esc(o.body||'')+'</p>'+(o.apply_to==='drinks'?'<small>على المشروبات</small> ':'<small>على كل الطلب</small> ')+(o.ends_on?'<small>لحد '+esc(o.ends_on)+'</small>':'')+'</div></div>'}).join('');
+ $('#offers').hidden=!has;$('#navOffers').hidden=!has;
+ var bd=$('#badge'),rb=$('#ribbon');bd.hidden=!has;rb.hidden=!has;
+ if(has){var top=S.offers.slice().sort(function(a,b){return b.percent-a.percent})[0];bd.innerHTML='<span>'+esc(top.title)+'</span><b>'+top.percent+'%</b><em>خصم</em>';bd.setAttribute('aria-label',top.title+' '+top.percent+'%');
+  var unit=S.offers.map(function(o){return esc(o.title)+(o.body?': '+esc(o.body):': خصم '+o.percent+'%')}).join(' ✦ ')+' ✦ ';var rep=unit;while(rep.length<160)rep+=unit;
+  $('#ribIn').innerHTML='<span>'+rep+'</span><span>'+rep+'</span><span>'+rep+'</span>'}}
 function renderTables(t){var s=$('#tables');if(!t||!t.length){s.hidden=true;return}s.hidden=false;var L={free:'فاضية',busy:'مشغولة',reserved:'محجوزة'};$('#tableList').innerHTML=t.map(function(x){return '<div class="tl '+x.status+'"><b>'+esc(x.label)+'</b><span>'+x.seats+' أفراد · '+L[x.status]+'</span></div>'}).join('')}
 function renderReviews(r){var l=$('#revList');if(!r||!r.length){l.innerHTML='';$('#revSummary').textContent='لسه مفيش تقييمات. كون أول واحد.';return}
  var avg=r.reduce(function(a,x){return a+x.rating},0)/r.length;$('#revSummary').textContent='متوسط التقييم '+avg.toFixed(1)+' من 5 ('+r.length+' تقييم)';
