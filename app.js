@@ -82,6 +82,7 @@ $('#grid').addEventListener('click',function(e){var a=e.target.closest('[data-ad
 function addItem(id){var i=S.cart.filter(function(x){return x.id===id})[0];if(i)i.qty=Math.min(50,i.qty+1);else S.cart.push({id:id,qty:1});afterCart();var cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
 function changeQty(id,d){var i=S.cart.filter(function(x){return x.id===id})[0];if(!i)return;i.qty=Math.min(50,i.qty+d);if(i.qty<=0)S.cart=S.cart.filter(function(x){return x.id!==id});afterCart()}
 function afterCart(){saveCart();renderMenu();renderCart()}
+function updateCb(){var bar=$('#cbBar');if(!bar)return;var n=S.cart.reduce(function(a,i){return a+i.qty},0);bar.hidden=!n;document.body.classList.toggle('has-cb',!!n);if(n){$('#cbN').textContent=n;$('#cbT').textContent=money(totals().total)}}
 function prod(id){return S.products.filter(function(p){return p.id===id})[0]}
 
 /* totals (estimate; server recalculates) */
@@ -92,20 +93,23 @@ function totals(){var sub=0,base=0;S.cart.forEach(function(i){var p=prod(i.id);i
 
 /* cart */
 function renderCart(){
- var n=S.cart.reduce(function(a,i){return a+i.qty},0),b=$('#cartCount');b.textContent=n;b.hidden=!n;
+ var n=S.cart.reduce(function(a,i){return a+i.qty},0),b=$('#cartCount');b.textContent=n;b.hidden=!n;updateCb();
  var body=$('#cartBody'),foot=$('#cartFoot');
  if(!S.cart.length){body.innerHTML='<p class="empty">السلة فاضية. ضيف حاجة من المنيو.</p>';foot.innerHTML='';return}
  body.innerHTML=S.cart.map(function(i){var p=prod(i.id);return '<div class="ci" data-id="'+i.id+'"><div class="nm"><b>'+esc(p.name)+'</b><small>'+(offerPct(p)?'<s class="old">'+nf(p.price)+'</s> '+nf(p.price*(100-offerPct(p))/100)+' ج':money(p.price))+' للواحد</small></div><div class="qty"><button data-a="dec" aria-label="نقص">−</button><span>'+i.qty+'</span><button data-a="inc" aria-label="زوّد">+</button></div><div class="lp">'+(offerPct(p)?'<s class="old">'+nf(p.price*i.qty)+'</s> '+nf(p.price*i.qty*(100-offerPct(p))/100)+' ج':money(p.price*i.qty))+'</div><button class="rm" data-a="del" aria-label="احذف">✕</button></div>'}).join('');
  var t=totals();
- foot.innerHTML='<div class="coup"><input id="coupIn" placeholder="كود خصم (لو عندك)" dir="ltr" value="'+esc(S.coupon?S.coupon.code:'')+'" autocomplete="off"><button id="coupBtn" type="button">تطبيق</button></div><p class="err" id="coupMsg"></p><div class="trow"><span>المجموع</span><span>'+money(t.sub)+'</span></div>'+(t.disc?'<div class="trow d"><span>خصم ('+esc(t.label)+')</span><span>-'+money(t.disc)+'</span></div>':'')+'<div class="trow t"><span>الإجمالي</span><span>'+money(t.total)+'</span></div><button class="btn gold big" id="goCo" type="button" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit">كمّل الطلب</button><button class="btn line" id="clrCart" type="button" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit;background:none">فضّي السلة</button>'}
+ foot.innerHTML=(S.coupon?'<div class="okline"><span>✓ '+esc(S.coupon.title||S.coupon.code)+' · مطبّق</span><button id="coupRm" type="button">إزالة</button></div>':'<p class="coupLink"><button id="coupTg" type="button">عندك كود خصم؟</button></p><div class="coup" id="coupRow" hidden><input id="coupIn" placeholder="كود الخصم" dir="ltr" autocomplete="off"><button id="coupBtn" type="button">تطبيق</button></div>')+'<p class="err" id="coupMsg"></p><div class="trow"><span>المجموع</span><span>'+money(t.sub)+'</span></div>'+(t.disc?'<div class="trow d"><span>خصم ('+esc(t.label)+')</span><span>-'+money(t.disc)+'</span></div>':'')+'<div class="trow t"><span>الإجمالي</span><span>'+money(t.total)+'</span></div><button class="btn gold big" id="goCo" type="button" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit">كمّل الطلب</button><button class="btn line" id="clrCart" type="button" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit;background:none">فضّي السلة</button>'}
 $('#cartBody').addEventListener('click',function(e){var row=e.target.closest('.ci'),b=e.target.closest('button');if(!row||!b)return;var id=+row.dataset.id;if(b.dataset.a==='del'){S.cart=S.cart.filter(function(x){return x.id!==id});afterCart()}else changeQty(id,b.dataset.a==='inc'?1:-1)});
 $('#cartFoot').addEventListener('click',function(e){
+ if(e.target.id==='coupTg'){var cr=$('#coupRow');cr.hidden=!cr.hidden;if(!cr.hidden)$('#coupIn').focus();return}
+ if(e.target.id==='coupRm'){S.coupon=null;renderCart();return}
  if(e.target.id==='clrCart'){S.cart=[];S.coupon=null;afterCart()}
  if(e.target.id==='goCo')openCheckout();
  if(e.target.id==='coupBtn'){var code=$('#coupIn').value.trim(),m=$('#coupMsg');m.className='err';m.textContent='';if(!code){S.coupon=null;renderCart();return}
   if(!sb){m.textContent='الكوبونات محتاجة اتصال بالنت';return}
   sb.rpc('check_coupon',{p_code:code}).then(function(r){if(r.error||!r.data){S.coupon=null;renderCart();var mm=$('#coupMsg');mm.className='err';mm.textContent='كود الخصم غير صحيح أو منتهي'}else{S.coupon=Object.assign({code:code.toUpperCase()},r.data);renderCart();var m2=$('#coupMsg');m2.className='err ok';m2.textContent='تم تطبيق الكود: '+r.data.title}})}});
 $('#cartBtn').addEventListener('click',function(){renderCart();openOv($('#cart'))});
+var cbGo=$('#cbGo');if(cbGo)cbGo.addEventListener('click',function(){renderCart();openOv($('#cart'))});
 
 /* checkout */
 function openCheckout(){closeOv(true);var f=$('#coForm');
