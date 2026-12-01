@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السطح | El Sath Rooftop Café</title>
+<meta name="description" content="السطح، كافيه على السطح بقهوة بطعم أحلى. المنيو، الطلب، حجز الطاولات وعرض الافتتاح: خصم 10% على جميع المشروبات.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0b09;--card:#17130f;--gold:#e8b44c;--gold2:#c98f2a;--tx:#f4ead8;--mut:#b9a98c;--ln:#3a2d17}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;font-size:17px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:rgba(13,11,9,.93);border-bottom:1px solid var(--ln);backdrop-filter:blur(6px)}
+.brand{font-family:"Reem Kufi",Cairo,sans-serif;font-size:28px;color:var(--gold);font-weight:700}
+.top nav{display:flex;gap:14px;font-size:15px}.top nav a{color:var(--mut);transition:color .2s}.top nav a:hover{color:var(--gold)}
+.hero{position:relative;text-align:center;padding:90px 18px 64px;min-height:540px;overflow:hidden;background:linear-gradient(180deg,rgba(13,11,9,.5),rgba(13,11,9,.93)),url(15-hero.jpg) center/cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{background-size:112%}to{background-size:132%}}
+.hero>*{position:relative}
+.hero>*:not(.bulbs):not(.beans):not(.badge){animation:up .9s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.bulbs{position:absolute;inset:0 0 auto 0;height:130px;list-style:none;display:flex;justify-content:space-around;pointer-events:none}
+.bulbs::before{content:"";position:absolute;inset:6px 0 auto 0;height:2px;background:#000a;box-shadow:0 14px 0 -1px #0004}
+.bulbs li{position:relative;width:2px;height:var(--h);background:#1a1204;transform-origin:top;animation:sway 4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.bulbs li::after{content:"";position:absolute;bottom:-9px;left:-6px;width:14px;height:16px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 18px 6px var(--c);animation:flick 2.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes flick{from{opacity:.55}to{opacity:1}}
+.beans{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.beans b{position:absolute;top:-30px;width:14px;height:22px;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#8a5a2b,#3b2410);transform:scale(var(--s));opacity:.7;animation:fall linear infinite}
+.beans b::after{content:"";position:absolute;left:50%;top:10%;width:2px;height:80%;background:#1c1008;border-radius:2px;transform:rotate(12deg)}
+@keyframes fall{to{transform:translateY(640px) rotate(360deg) scale(var(--s))}}
+.eyebrow{font-family:"Reem Kufi",sans-serif;letter-spacing:3px;color:var(--gold);margin-top:46px;direction:ltr;font-style:italic;animation-delay:.05s}
+h1{font-family:"Reem Kufi",Cairo,sans-serif;font-size:92px;line-height:1.1;margin:4px 0;background:linear-gradient(100deg,#c98f2a 20%,#ffe3a0 45%,#c98f2a 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s .15s both,shine 5s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+h1 span{display:block;font-size:17px;letter-spacing:4px;direction:ltr;font-family:Cairo,sans-serif;font-weight:600;-webkit-text-fill-color:var(--tx)}
+.tag{color:#d9c9a8;font-size:20px;margin:8px 0 8px;animation-delay:.3s}
+.heart{display:inline-block;color:var(--gold);animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:scale(1.3)}}
+.steam{display:flex;justify-content:center;gap:14px;height:46px;margin-bottom:6px}
+.steam i{width:10px;height:46px;border-radius:50%;background:linear-gradient(transparent,#fff5);filter:blur(5px);animation:steam 3.2s ease-in infinite;opacity:0}
+.steam i:nth-child(2){animation-delay:.9s}.steam i:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{transform:translateY(24px) scaleX(1);opacity:0}30%{opacity:.8}100%{transform:translateY(-26px) scaleX(2.4);opacity:0}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation-delay:.45s}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:800;border:2px solid var(--gold);transition:transform .25s,box-shadow .25s}
+.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1204;animation:pulse 2.6s infinite}
+.btn.line{color:var(--gold)}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #e8b44c40}
+.btn.big{padding:15px 34px;font-size:19px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e8b44c88}70%{box-shadow:0 0 0 16px #e8b44c00}100%{box-shadow:0 0 0 0 #e8b44c00}}
+.badge{position:absolute!important;left:14px;bottom:18px;width:104px;height:104px;border-radius:50%;background:radial-gradient(#d33a2c,#8e1a12);border:3px dashed #ffd77a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transform:rotate(-12deg);animation:wob 4s ease-in-out infinite;box-shadow:0 6px 24px #000a}
+.badge span{font-size:12px}.badge b{font-size:30px;color:#ffd77a}.badge em{font-style:normal;font-size:13px}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.06)}}
+.ribbon{overflow:hidden;background:var(--gold);color:#1a1204;font-weight:800;white-space:nowrap;transform:rotate(-1deg);margin:-10px -10px 0;position:relative;z-index:2;padding:6px 0}
+.ribbon div{display:inline-flex;animation:marq 28s linear infinite}
+.ribbon span{padding-inline:8px}
+@keyframes marq{to{transform:translateX(33.33%)}}
+.sec{font-family:"Reem Kufi",Cairo,sans-serif;font-size:38px;color:var(--gold);text-align:center}
+.sec::after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin:6px auto 0;border-radius:3px}
+.sec.l{text-align:right}.sec.l::after{margin-inline:0}
+.note{text-align:center;color:var(--mut);font-size:14px;margin:10px 0 22px}
+.about{display:flex;gap:26px;align-items:center;max-width:900px;margin:50px auto;padding:0 18px}
+.glass{width:34%;max-width:230px;height:auto;border-radius:18px;border:2px solid var(--ln);animation:float 6s ease-in-out infinite;transform:rotate(-2deg)}
+@keyframes float{50%{transform:translateY(-10px) rotate(1deg)}}
+.about p{color:var(--mut);margin-top:12px}
+.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:15px}
+.feats li::before{content:"✦ ";color:var(--gold)}
+.feats li{padding:6px 10px;border:1px solid var(--ln);border-radius:12px;background:#17130f}
+.menu{max-width:980px;margin:0 auto;padding:30px 18px}
+.boards{display:grid;gap:22px}
+.board{position:relative;background:linear-gradient(160deg,#1c160f,#120e0a);border:1px solid var(--ln);border-radius:6px 28px 6px 28px;padding:22px 18px 12px;transition:transform .35s,border-color .35s}
+.board:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--gold)}
+.board h3{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#1a1204;font-size:20px;padding:3px 18px;border-radius:4px 14px 4px 14px;margin-bottom:8px}
+.ic{display:inline-block;animation:wig 3s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(14deg) scale(1.15)}}
+.board ul{list-style:none}
+.board li{display:flex;align-items:center;gap:8px;padding:9px 4px;transition:background .2s}
+.board li:hover{background:#e8b44c12}
+.board li i{flex:1;border-bottom:2px dotted #5a4521;height:1px;margin-top:10px}
+.n{font-weight:600}.p{color:var(--gold);font-weight:800;font-size:20px}.p small{font-size:12px;color:var(--mut);margin-inline-start:2px;font-weight:400}
+.o{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-weight:800;transition:transform .3s,background .2s}
+.o:hover{background:var(--gold);color:#1a1204;transform:rotate(90deg)}
+.offer{max-width:760px;margin:36px auto;padding:22px;display:flex;gap:22px;align-items:center;border-radius:26px;background:linear-gradient(120deg,#7a1a14,#b3261e);border:2px dashed #ffd77a;margin-inline:18px}
+@media(min-width:800px){.offer{margin-inline:auto}}
+.coin{flex:none;width:110px;height:110px;border-radius:50%;background:radial-gradient(#ffe3a0,#e8b44c);color:#7a1a14;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;animation:spin 8s linear infinite alternate;box-shadow:0 0 30px #ffd77a88}
+.coin b{font-size:34px;line-height:1}
+@keyframes spin{from{transform:rotateY(-25deg)}to{transform:rotateY(25deg)}}
+.offer h2{font-family:"Reem Kufi",sans-serif;font-size:30px;color:#ffd77a}
+.offer p b{color:#ffd77a;font-size:22px}.small{font-size:13px;opacity:.85}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:960px;margin:30px auto;padding:0 18px}
+.gallery figure{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--ln);aspect-ratio:4/3}
+.gallery .g1{grid-column:1/-1;aspect-ratio:16/8}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gallery figure:hover img{transform:scale(1.08)}
+.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:20px 12px 8px;background:linear-gradient(transparent,#000c);color:var(--gold);font-weight:600;font-size:14px}
+.credit{grid-column:1/-1;text-align:center;color:var(--mut);font-size:12px}
+.order,.book,.visit{max-width:720px;margin:34px auto;padding:30px 18px;text-align:center}
+.order{background:#120f0b;border:1px solid var(--ln);border-radius:24px}
+.steps{list-style:none;counter-reset:s;text-align:right;margin:22px 0}
+.steps li{counter-increment:s;position:relative;padding:8px 52px 8px 0;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;right:0;top:6px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1a1204;font-weight:800;display:grid;place-items:center}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pay a{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;transition:border-color .3s,transform .3s}
+.pay a:hover{border-color:var(--gold);transform:translateY(-3px)}
+.pay span{display:block;color:var(--mut);font-size:14px}.pay b{color:var(--gold);font-size:18px}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pill{border:1px solid var(--gold);border-radius:20px;padding:16px 6px;background:#17130f;transition:transform .3s,background .3s}
+.pill b{display:block;font-family:"Reem Kufi",sans-serif;font-size:34px;color:var(--gold)}
+.pill span{font-size:13px;color:var(--mut)}
+.pill:hover{transform:translateY(-6px) rotate(-1.5deg);background:#e8b44c18}
+.info{display:grid;gap:12px;margin:22px 0}
+.info div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px}
+.info h4{color:var(--gold);font-family:"Reem Kufi",sans-serif;font-size:20px}
+.info p{color:var(--mut)}.info a{color:var(--gold);font-weight:800}
+.qr img{border-radius:14px;border:6px solid #f4ead8;max-width:170px;height:auto;animation:float 5s ease-in-out infinite}
+.qr p{margin-top:10px;color:var(--mut)}
+footer{text-align:center;padding:30px 18px 90px;border-top:1px solid var(--ln);color:var(--mut);font-size:14px;margin-top:20px}
+footer .big{font-family:"Reem Kufi",sans-serif;color:var(--gold);font-size:26px}
+.fab{position:fixed;left:14px;bottom:14px;z-index:30;background:#128c4a;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 6px 20px #000a;animation:fabp 2.4s infinite}
+@keyframes fabp{0%{box-shadow:0 0 0 0 #25d36699}70%{box-shadow:0 0 0 16px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+@supports(animation-timeline:view()){.reveal{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}}
+@media(min-width:780px){.boards{grid-template-columns:1fr 1fr}h1{font-size:130px}.info{grid-template-columns:repeat(3,1fr)}.hero{min-height:620px}}
+@media(max-width:430px){h1{font-size:70px}.top nav{gap:9px;font-size:13px}.pay{grid-template-columns:1fr}.about{flex-direction:column;text-align:center}.sec.l{text-align:center}.sec.l::after{margin-inline:auto}.glass{width:46%}.offer{flex-direction:column;text-align:center}.badge{width:84px;height:84px}.badge b{font-size:24px}}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#top">السطح</a>
+<nav aria-label="القائمة"><a href="#menu">المنيو</a><a href="#offer">العرض</a><a href="#book">احجز</a><a href="#visit">زورنا</a></nav></header>
+<main id="top">
+<section class="hero">
+<ul class="bulbs" aria-hidden="true"><li style="--d:0.1s;--h:34px;--c:#ffb84a"></li><li style="--d:1.6s;--h:34px;--c:#ffb84a"></li><li style="--d:2.1s;--h:18px;--c:#ffe9b0"></li><li style="--d:0.6s;--h:27px;--c:#ffd77a"></li><li style="--d:1.9s;--h:28px;--c:#ffb84a"></li><li style="--d:0.6s;--h:27px;--c:#ffe9b0"></li><li style="--d:1.8s;--h:34px;--c:#ffe9b0"></li><li style="--d:0.6s;--h:24px;--c:#ffd77a"></li><li style="--d:2.5s;--h:36px;--c:#ffd77a"></li><li style="--d:0.8s;--h:32px;--c:#ffe9b0"></li><li style="--d:2.6s;--h:17px;--c:#ffb84a"></li><li style="--d:2.8s;--h:23px;--c:#ffb84a"></li><li style="--d:0.1s;--h:25px;--c:#ffe9b0"></li><li style="--d:0.2s;--h:23px;--c:#ffe9b0"></li></ul>
+<div class="beans" aria-hidden="true"><b style="left:33%;animation-delay:-4.2s;animation-duration:14.8s;--s:0.89"></b><b style="left:14%;animation-delay:-0.9s;animation-duration:12.2s;--s:1.15"></b><b style="left:10%;animation-delay:-3.1s;animation-duration:13.3s;--s:0.77"></b><b style="left:25%;animation-delay:-11.6s;animation-duration:11.1s;--s:1.17"></b><b style="left:6%;animation-delay:-11.6s;animation-duration:15.5s;--s:1.08"></b><b style="left:27%;animation-delay:-2.3s;animation-duration:11.3s;--s:1.12"></b><b style="left:50%;animation-delay:-1.2s;animation-duration:13.8s;--s:1.00"></b><b style="left:67%;animation-delay:-3.5s;animation-duration:11.0s;--s:0.77"></b><b style="left:73%;animation-delay:-11.8s;animation-duration:9.1s;--s:0.78"></b><b style="left:93%;animation-delay:-12.4s;animation-duration:15.8s;--s:0.91"></b><b style="left:55%;animation-delay:-5.9s;animation-duration:11.3s;--s:0.87"></b><b style="left:32%;animation-delay:-4.3s;animation-duration:15.5s;--s:0.63"></b></div>
+<p class="eyebrow">Galhoum Ibrahim</p>
+<h1>السطح<span>EL SATH · Rooftop Café</span></h1>
+<p class="tag">مكان مختلف .. وقهوة بطعم أحلى <span class="heart">♡</span></p>
+<div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cta"><a class="btn gold" href="#menu">شوف المنيو</a><a class="btn line" href="#book">احجز طاولة</a></div>
+<a class="badge" href="#offer" aria-label="عرض الافتتاح"><span>عرض الافتتاح</span><b>10%</b><em>خصم</em></a>
+</section>
+<div class="ribbon" aria-hidden="true"><div><span>عرض الافتتاح: خصم 10% على جميع المشروبات ✦ مستنيينكم تنورونا ✦ السطح · El Sath ✦ </span><span>عرض الافتتاح: خصم 10% على جميع المشروبات ✦ مستنيينكم تنورونا ✦ السطح · El Sath ✦ </span><span>عرض الافتتاح: خصم 10% على جميع المشروبات ✦ مستنيينكم تنورونا ✦ السطح · El Sath ✦ </span></div></div>
+<section class="about reveal">
+<img class="glass" src="17-iced.jpg" alt="آيس كوفي السطح" width="260" height="520">
+<div><h2 class="sec l">قهوتنا على السطح</h2>
+<p>تعالى اقعد فوق، تحت الأنوار وسط الزرع، واشرب قهوتك براحتك. مشروبات ساخنة وباردة، شاي بنكهات، وحاجة حلوة جنبهم.</p>
+<ul class="feats"><li>قعدة وسط الزرع</li><li>أنوار هادية بالليل</li><li>قهوة وآيس كوفي</li><li>شاي بنكهات</li></ul></div>
+</section>
+<section id="menu" class="menu"><h2 class="sec">المنيو</h2><p class="note">الأسعار بالجنيه المصري · اضغط + جنب أي صنف وابعته على واتساب</p>
+<div class="boards">
+<article class="board hot reveal"><h3><span class="ic" aria-hidden="true">✦</span>المشروبات الساخنة</h3><ul><li><span class="n">قهوة تركي</span><i></i><span class="p">25<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%82%D9%87%D9%88%D8%A9%20%D8%AA%D8%B1%D9%83%D9%8A" aria-label="اطلب قهوة تركي">+</a></li><li><span class="n">قهوة سوداء</span><i></i><span class="p">30<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%82%D9%87%D9%88%D8%A9%20%D8%B3%D9%88%D8%AF%D8%A7%D8%A1" aria-label="اطلب قهوة سوداء">+</a></li><li><span class="n">قهوة بالحليب</span><i></i><span class="p">30<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A8%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D8%A8" aria-label="اطلب قهوة بالحليب">+</a></li><li><span class="n">كابتشينو</span><i></i><span class="p">25<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%83%D8%A7%D8%A8%D8%AA%D8%B4%D9%8A%D9%86%D9%88" aria-label="اطلب كابتشينو">+</a></li><li><span class="n">لاتيه</span><i></i><span class="p">30<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%84%D8%A7%D8%AA%D9%8A%D9%87" aria-label="اطلب لاتيه">+</a></li><li><span class="n">موكا ساخنة</span><i></i><span class="p">30<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D9%88%D9%83%D8%A7%20%D8%B3%D8%A7%D8%AE%D9%86%D8%A9" aria-label="اطلب موكا ساخنة">+</a></li><li><span class="n">شوكولاتة ساخنة</span><i></i><span class="p">30<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9%20%D8%B3%D8%A7%D8%AE%D9%86%D8%A9" aria-label="اطلب شوكولاتة ساخنة">+</a></li><li><span class="n">شاي (عادي - نكهات)</span><i></i><span class="p">30<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D8%A7%D9%8A%20%28%D8%B9%D8%A7%D8%AF%D9%8A%20-%20%D9%86%D9%83%D9%87%D8%A7%D8%AA%29" aria-label="اطلب شاي (عادي - نكهات)">+</a></li></ul></article>
+<article class="board cold reveal"><h3><span class="ic" aria-hidden="true">✦</span>المشروبات الباردة</h3><ul><li><span class="n">آيس كوفي</span><i></i><span class="p">45<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A2%D9%8A%D8%B3%20%D9%83%D9%88%D9%81%D9%8A" aria-label="اطلب آيس كوفي">+</a></li><li><span class="n">آيس لاتيه</span><i></i><span class="p">40<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A2%D9%8A%D8%B3%20%D9%84%D8%A7%D8%AA%D9%8A%D9%87" aria-label="اطلب آيس لاتيه">+</a></li><li><span class="n">آيس موكا</span><i></i><span class="p">40<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A2%D9%8A%D8%B3%20%D9%85%D9%88%D9%83%D8%A7" aria-label="اطلب آيس موكا">+</a></li><li><span class="n">آيس كرامل</span><i></i><span class="p">35<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A2%D9%8A%D8%B3%20%D9%83%D8%B1%D8%A7%D9%85%D9%84" aria-label="اطلب آيس كرامل">+</a></li></ul></article>
+<article class="board tea reveal"><h3><span class="ic" aria-hidden="true">✦</span>الشاي</h3><ul><li><span class="n">شاي أحمر</span><i></i><span class="p">20<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D8%A7%D9%8A%20%D8%A3%D8%AD%D9%85%D8%B1" aria-label="اطلب شاي أحمر">+</a></li><li><span class="n">شاي أخضر</span><i></i><span class="p">20<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D8%A7%D9%8A%20%D8%A3%D8%AE%D8%B6%D8%B1" aria-label="اطلب شاي أخضر">+</a></li><li><span class="n">شاي بنكهة النعناع</span><i></i><span class="p">20<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D8%A7%D9%8A%20%D8%A8%D9%86%D9%83%D9%87%D8%A9%20%D8%A7%D9%84%D9%86%D8%B9%D9%86%D8%A7%D8%B9" aria-label="اطلب شاي بنكهة النعناع">+</a></li><li><span class="n">شاي بنكهة الياسمين</span><i></i><span class="p">20<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D8%A7%D9%8A%20%D8%A8%D9%86%D9%83%D9%87%D8%A9%20%D8%A7%D9%84%D9%8A%D8%A7%D8%B3%D9%85%D9%8A%D9%86" aria-label="اطلب شاي بنكهة الياسمين">+</a></li></ul></article>
+<article class="board food reveal"><h3><span class="ic" aria-hidden="true">✦</span>الأكلات</h3><ul><li><span class="n">بطاطس</span><i></i><span class="p">40<small>ج</small></span><a class="o" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A8%D8%B7%D8%A7%D8%B7%D8%B3" aria-label="اطلب بطاطس">+</a></li></ul></article>
+</div></section>
+<section id="offer" class="offer reveal"><div class="coin"><b>10%</b><span>خصم</span></div><div><h2>عرض الافتتاح</h2><p>خصم <b>10%</b> على جميع المشروبات.</p><p class="small">العرض على المشروبات بس.</p></div></section>
+<section class="gallery" aria-label="صور"><figure class="g1 reveal"><img src="15-hero.jpg" alt="سطح كافيه بالليل تحت الأنوار والنباتات" loading="lazy"><figcaption>سهرة تحت الأنوار</figcaption></figure>
+<figure class="reveal"><img src="16-seating.jpg" alt="قعدة بمنظر للمدينة بالليل" loading="lazy"><figcaption>منظر من فوق</figcaption></figure>
+<figure class="reveal"><img src="18-cup.jpg" alt="قهوة السطح" loading="lazy"><figcaption>قهوة السطح</figcaption></figure>
+<p class="credit">صور الأجواء توضيحية من Pexels.</p></section>
+<section id="order" class="order reveal"><h2 class="sec">اطلب</h2>
+<ol class="steps"><li><b>اختار</b> من المنيو واضغط + جنب الصنف، أو ابعت طلبك كله.</li><li><b>ابعت</b> اسمك وعدد الأصناف على واتساب.</li><li><b>ادفع</b> كاش أو حوّل على كاش أو إنستا باي.</li></ol>
+<a class="btn gold big" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">اطلب على واتساب</a>
+<div class="pay"><a href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD" dir="ltr"><span>رقم كاش</span><b>01012047453</b></a><a href="https://wa.me/201004302440?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD" dir="ltr"><span>رقم إنستا باي</span><b>01004302440</b></a></div></section>
+<section id="book" class="book reveal"><h2 class="sec">احجز طاولة</h2><p class="note">اختار عدد الأفراد وهتفتحلك رسالة واتساب جاهزة، كمّل اليوم والساعة وابعت.</p><div class="pills"><a class="pill" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D9%84%D9%80%20%D9%81%D8%B1%D8%AF%D9%8A%D9%86.%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%3A%20"><b>٢</b><span>فردين</span></a><a class="pill" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D9%84%D9%80%20%D9%A3%20%D8%A5%D9%84%D9%89%20%D9%A4%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AF.%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%3A%20"><b>٣–٤</b><span>٣ إلى ٤ أفراد</span></a><a class="pill" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9%20%D9%84%D9%80%20%D9%A5%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%20%D8%A3%D9%88%20%D8%A3%D9%83%D8%AA%D8%B1.%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%3A%20"><b>٥+</b><span>٥ أفراد أو أكتر</span></a></div></section>
+<section id="visit" class="visit reveal"><h2 class="sec">زورنا</h2>
+<div class="info"><div><h4>مواعيد الشغل</h4><p>اسألنا على واتساب</p></div><div><h4>العنوان</h4><p>اسألنا على واتساب</p></div><div><h4>تواصل</h4><p><a href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD" dir="ltr">01012047453</a><br><a href="https://wa.me/201004302440?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD" dir="ltr">01004302440</a></p></div></div>
+<div class="qr"><img src="19-qr.png" alt="QR كود لمنيو السطح" width="170" height="170" loading="lazy"><p>امسح الكود وافتح المنيو من موبايلك</p></div></section>
+</main>
+<footer><p class="big">مستنيينكم تنورونا ♡</p><p>© السطح · El Sath Rooftop Café</p></footer>
+<a class="fab" href="https://wa.me/201012047453?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B3%D8%B7%D8%AD" aria-label="واتساب"><span>واتساب</span></a>
+</body></html>
