@@ -9,6 +9,7 @@ var FALLBACK=[[1,'hot','قهوة تركي',25],[2,'hot','قهوة سوداء',30
 var S={products:[],offers:[],cart:[],coupon:null,cat:'all',user:null,isAdmin:false,live:false,last:null};
 try{S.cart=JSON.parse(localStorage.getItem('es_cart')||'[]').filter(function(i){return i&&i.id&&i.qty>0})}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nf(n){n=Number(n)||0;return Math.round(n*100)%100?n.toFixed(2):String(Math.round(n))}
 function money(n){n=Number(n)||0;return (Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)))+' ج'}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2600)}
 function saveCart(){try{localStorage.setItem('es_cart',JSON.stringify(S.cart))}catch(e){}}
@@ -74,7 +75,7 @@ function renderMenu(){
  list.forEach(function(p,i){
   if(S.cat==='all'&&sort==='menu'&&!q&&p.cat!==lastCat){lastCat=p.cat;h+='<h3 class="catt">'+CATS[p.cat][0]+' '+({hot:'المشروبات الساخنة',cold:'المشروبات الباردة',tea:'الشاي',food:'الأكلات'})[p.cat]+'</h3>'}
   var pct=offerPct(p),n=qtyOf(p.id);
-  h+='<div class="pc" style="animation-delay:'+Math.min(i,10)*30+'ms"><div class="ico" aria-hidden="true">'+CATS[p.cat][0]+'</div><div class="tx"><h4>'+esc(p.name)+(pct?'<span class="tg">-'+pct+'%</span>':'')+'</h4><div class="pr">'+money(p.price).replace(' ج','')+' <small>ج</small></div></div>'+
+  h+='<div class="pc" style="animation-delay:'+Math.min(i,10)*30+'ms"><div class="ico" aria-hidden="true">'+CATS[p.cat][0]+'</div><div class="tx"><h4>'+esc(p.name)+(pct?'<span class="tg">-'+pct+'%</span>':'')+'</h4><div class="pr">'+(pct?'<s class="old">'+nf(p.price)+'</s> <span class="nw">'+nf(p.price*(100-pct)/100)+'</span>':nf(p.price))+' <small>ج</small></div></div>'+
   (n?'<div class="qty" data-id="'+p.id+'"><button data-a="dec" aria-label="نقص">−</button><span>'+n+'</span><button data-a="inc" aria-label="زوّد">+</button></div>':'<button class="add" data-add="'+p.id+'" aria-label="ضيف '+esc(p.name)+' للسلة">+</button>')+'</div>'});
  g.innerHTML=h}
 $('#grid').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addItem(+a.dataset.add);return}var q=e.target.closest('.qty');if(q){var b=e.target.closest('button');if(b)changeQty(+q.dataset.id,b.dataset.a==='inc'?1:-1)}});
@@ -94,7 +95,7 @@ function renderCart(){
  var n=S.cart.reduce(function(a,i){return a+i.qty},0),b=$('#cartCount');b.textContent=n;b.hidden=!n;
  var body=$('#cartBody'),foot=$('#cartFoot');
  if(!S.cart.length){body.innerHTML='<p class="empty">السلة فاضية. ضيف حاجة من المنيو.</p>';foot.innerHTML='';return}
- body.innerHTML=S.cart.map(function(i){var p=prod(i.id);return '<div class="ci" data-id="'+i.id+'"><div class="nm"><b>'+esc(p.name)+'</b><small>'+money(p.price)+' للواحد</small></div><div class="qty"><button data-a="dec" aria-label="نقص">−</button><span>'+i.qty+'</span><button data-a="inc" aria-label="زوّد">+</button></div><div class="lp">'+money(p.price*i.qty)+'</div><button class="rm" data-a="del" aria-label="احذف">✕</button></div>'}).join('');
+ body.innerHTML=S.cart.map(function(i){var p=prod(i.id);return '<div class="ci" data-id="'+i.id+'"><div class="nm"><b>'+esc(p.name)+'</b><small>'+(offerPct(p)?'<s class="old">'+nf(p.price)+'</s> '+nf(p.price*(100-offerPct(p))/100)+' ج':money(p.price))+' للواحد</small></div><div class="qty"><button data-a="dec" aria-label="نقص">−</button><span>'+i.qty+'</span><button data-a="inc" aria-label="زوّد">+</button></div><div class="lp">'+(offerPct(p)?'<s class="old">'+nf(p.price*i.qty)+'</s> '+nf(p.price*i.qty*(100-offerPct(p))/100)+' ج':money(p.price*i.qty))+'</div><button class="rm" data-a="del" aria-label="احذف">✕</button></div>'}).join('');
  var t=totals();
  foot.innerHTML='<div class="coup"><input id="coupIn" placeholder="كود خصم (لو عندك)" dir="ltr" value="'+esc(S.coupon?S.coupon.code:'')+'" autocomplete="off"><button id="coupBtn" type="button">تطبيق</button></div><p class="err" id="coupMsg"></p><div class="trow"><span>المجموع</span><span>'+money(t.sub)+'</span></div>'+(t.disc?'<div class="trow d"><span>خصم ('+esc(t.label)+')</span><span>-'+money(t.disc)+'</span></div>':'')+'<div class="trow t"><span>الإجمالي</span><span>'+money(t.total)+'</span></div><button class="btn gold big" id="goCo" type="button" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit">كمّل الطلب</button><button class="btn line" id="clrCart" type="button" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit;background:none">فضّي السلة</button>'}
 $('#cartBody').addEventListener('click',function(e){var row=e.target.closest('.ci'),b=e.target.closest('button');if(!row||!b)return;var id=+row.dataset.id;if(b.dataset.a==='del'){S.cart=S.cart.filter(function(x){return x.id!==id});afterCart()}else changeQty(id,b.dataset.a==='inc'?1:-1)});
@@ -130,10 +131,10 @@ $('#coForm').addEventListener('submit',function(e){e.preventDefault();var f=e.ta
   S.cart=[];S.coupon=null;saveCart();renderCart();renderMenu();showReceipt(r.data)}).catch(function(x){btn.disabled=false;btn.textContent='تأكيد وإرسال الطلب';err.textContent=msg(x)})});
 
 /* receipt */
-var KIND={dinein:'في الكافيه',pickup:'استلام'},PAY={cash:'كاش',wallet:'محفظة كاش',instapay:'إنستا باي'};
+var KIND={dinein:'في الكافيه',pickup:'استلام',delivery:'دليفري'},PAY={cash:'كاش',wallet:'محفظة كاش',instapay:'إنستا باي'};
 function fmtDate(d){try{return new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'})}catch(e){return d}}
 function receiptHTML(o){var h='<div class="rcpt"><h4>السطح · El Sath</h4><div class="c">Rooftop Café</div><hr><div class="code">'+esc(o.code)+'</div><div class="c">'+esc(fmtDate(o.created_at))+'</div><hr>'+
- '<div class="r"><span>الاسم</span><span>'+esc(o.name)+'</span></div><div class="r"><span>الموبايل</span><span dir="ltr">'+esc(o.phone)+'</span></div><div class="r"><span>النوع</span><span>'+KIND[o.kind]+(o.table_no?' - طاولة '+esc(o.table_no):'')+'</span></div><div class="r"><span>الدفع</span><span>'+PAY[o.pay]+'</span></div><hr>'+
+ '<div class="r"><span>الاسم</span><span>'+esc(o.name)+'</span></div><div class="r"><span>الموبايل</span><span dir="ltr">'+esc(o.phone)+'</span></div><div class="r"><span>النوع</span><span>'+KIND[o.kind]+(o.table_no?' - طاولة '+esc(o.table_no):'')+'</span></div>'+(o.address?'<div class="r"><span>العنوان</span><span>'+esc(o.address)+'</span></div>':'')+'<div class="r"><span>الدفع</span><span>'+PAY[o.pay]+'</span></div><hr>'+
  (o.items||[]).map(function(i){return '<div class="r"><span>'+i.qty+' × '+esc(i.name)+'</span><span>'+Number(i.price*i.qty)+'</span></div>'}).join('')+'<hr>'+
  '<div class="r"><span>المجموع</span><span>'+Number(o.subtotal)+'</span></div>'+(Number(o.discount)?'<div class="r"><span>الخصم</span><span>-'+Number(o.discount)+'</span></div>':'')+'<div class="r tt"><span>الإجمالي</span><span>'+Number(o.total)+' ج</span></div>'+(o.notes?'<hr><div>ملاحظات: '+esc(o.notes)+'</div>':'')+'<hr><div class="c">شكراً لزيارتكم ♡</div><div class="c">01012047453</div></div>';return h}
 function showReceipt(o){S.last=o;$('#rcBody').innerHTML=receiptHTML(o);
