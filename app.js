@@ -189,7 +189,7 @@ $('#acBody').addEventListener('submit',function(e){if(e.target.id==='profForm'){
   sb.auth.signUp({email:email,password:pw,options:{data:{name:name,phone:phone}}}).then(function(r){
    if(r.error){b.disabled=false;err.textContent=msg(r.error);return}
    if(!r.data.session){b.disabled=false;err.className='err ok';err.textContent='اتعمل الحساب. سجّل دخول دلوقتي.';return}
-   return sb.from('profiles').upsert({id:r.data.user.id,name:name,phone:phone}).then(function(){toast('أهلاً '+name);closeOv()})})}
+   return sb.from('profiles').upsert({id:r.data.user.id,name:name,phone:phone}).then(function(){S.prof={name:name,phone:phone};$('#accName').textContent=name.split(' ')[0];toast('أهلاً '+name);closeOv()})})}
  else sb.auth.signInWithPassword({email:email,password:pw}).then(function(r){b.disabled=false;if(r.error){err.textContent=msg(r.error);return}toast('أهلاً بيك');closeOv()})});
 function showOrders(){var l=$('#acList');l.innerHTML='<p class="empty">بنحمّل...</p>';sb.from('orders').select('*').eq('user_id',S.user.id).order('created_at',{ascending:false}).limit(20).then(function(r){S.myOrders=r.data||[];
  l.innerHTML=r.error?'<p class="err">'+msg(r.error)+'</p>':S.myOrders.length?'<div class="hist">'+S.myOrders.map(function(o,i){return '<div class="hi"><span class="stt">'+({new:'جديد',preparing:'بيتحضّر',ready:'جاهز',done:'تم',cancelled:'ملغي'})[o.status]+'</span><b>'+esc(o.code)+'</b> · '+money(o.total)+'<br><small>'+esc(fmtDate(o.created_at))+'</small><br><small>'+(o.items||[]).map(function(x){return x.qty+'× '+esc(x.name)}).join('، ')+'</small><br><button data-reorder="'+i+'">اطلب تاني</button></div>'}).join('')+'</div>':'<p class="empty">مفيش طلبات لسه.</p>'})}
