@@ -82,7 +82,11 @@ $('#grid').addEventListener('click',function(e){var a=e.target.closest('[data-ad
 function addItem(id){var i=S.cart.filter(function(x){return x.id===id})[0];if(i)i.qty=Math.min(50,i.qty+1);else S.cart.push({id:id,qty:1});afterCart();var cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
 function changeQty(id,d){var i=S.cart.filter(function(x){return x.id===id})[0];if(!i)return;i.qty=Math.min(50,i.qty+d);if(i.qty<=0)S.cart=S.cart.filter(function(x){return x.id!==id});afterCart()}
 function afterCart(){saveCart();renderMenu();renderCart()}
-function updateCb(){var bar=$('#cbBar');if(!bar)return;var n=S.cart.reduce(function(a,i){return a+i.qty},0);bar.hidden=!n;document.body.classList.toggle('has-cb',!!n);if(n){$('#cbN').textContent=n;$('#cbT').textContent=money(totals().total)}}
+function updateCb(){var bar=$('#cbBar');if(!bar)return;var n=S.cart.reduce(function(a,i){return a+i.qty},0);bar.hidden=!n;document.body.classList.toggle('has-cb',!!n);
+ if(!n){document.body.style.paddingBottom='';return}
+ $('#cbN').textContent=n;$('#cbT').textContent=money(totals().total);
+ $('#cbLines').innerHTML=S.cart.map(function(i){var p=prod(i.id);if(!p)return '';var pc=offerPct(p);return '<div class="cbl" data-id="'+i.id+'"><span class="cbn">'+i.qty+' × '+esc(p.name)+'</span><span class="cbp">'+(pc?'<s class="old">'+nf(p.price*i.qty)+'</s> '+nf(p.price*i.qty*(100-pc)/100)+' ج':money(p.price*i.qty))+'</span><span class="cbq"><button type="button" data-a="dec" aria-label="نقص">−</button><button type="button" data-a="inc" aria-label="زوّد">+</button></span></div>'}).join('');
+ requestAnimationFrame(function(){document.body.style.paddingBottom=(bar.offsetHeight+8)+'px'})}
 function prod(id){return S.products.filter(function(p){return p.id===id})[0]}
 
 /* totals (estimate; server recalculates) */
@@ -110,6 +114,8 @@ $('#cartFoot').addEventListener('click',function(e){
   sb.rpc('check_coupon',{p_code:code}).then(function(r){if(r.error||!r.data){S.coupon=null;renderCart();var mm=$('#coupMsg');mm.className='err';mm.textContent='كود الخصم غير صحيح أو منتهي'}else{S.coupon=Object.assign({code:code.toUpperCase()},r.data);renderCart();var m2=$('#coupMsg');m2.className='err ok';m2.textContent='تم تطبيق الكود: '+r.data.title}})}});
 $('#cartBtn').addEventListener('click',function(){renderCart();openOv($('#cart'))});
 var cbGo=$('#cbGo');if(cbGo)cbGo.addEventListener('click',function(){renderCart();openOv($('#cart'))});
+var cbTg=$('#cbTg');if(cbTg)cbTg.addEventListener('click',function(){var b=$('#cbBar');b.classList.toggle('mini');cbTg.textContent=b.classList.contains('mini')?'▴':'▾';requestAnimationFrame(function(){document.body.style.paddingBottom=(b.offsetHeight+8)+'px'})});
+var cbLines=$('#cbLines');if(cbLines)cbLines.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var row=e.target.closest('.cbl');if(row)changeQty(+row.dataset.id,b.dataset.a==='inc'?1:-1)});
 
 /* checkout */
 function openCheckout(){closeOv(true);var f=$('#coForm');
