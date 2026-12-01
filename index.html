@@ -403,13 +403,23 @@ html[dir=rtl] .drawer{left:50%}
 .cbl .cbq button[data-a=del]{color:#e5594b;border-color:#5a2c26}
 .coupLink{margin:8px 0 0;text-align:center}
 
+/* mobile top nav: visible, scrollable */
+#loc,#contact{scroll-margin-top:90px}
+@media(max-width:759px){
+ .top{flex-wrap:wrap}
+ .top nav{display:flex;order:3;width:100%;overflow-x:auto;gap:14px;padding:4px 18px 8px;scrollbar-width:none}
+ .top nav::-webkit-scrollbar{display:none}
+ .top nav a{flex:none;font-size:14px;white-space:nowrap}
+ .chips{top:92px}
+}
+
 </style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="stage"><img src="23-cup2.jpg" alt="" width="548" height="362"><div class="st"><i></i><i></i><i></i></div></div><div class="word"><b>السطح</b><span>EL SATH · ROOFTOP CAFÉ</span></div></div>
 <header class="top">
 <a class="brand" href="#top">السطح</a>
-<nav aria-label="القائمة"><a href="#menu">المنيو</a><a href="#offers" id="navOffers" hidden>العروض</a><a href="#book">احجز</a><a href="#reviews">آراء</a><a href="#visit">زورنا</a></nav>
+<nav aria-label="القائمة"><a href="#menu">المنيو</a><a href="#offers" id="navOffers" hidden>العروض</a><a href="#book">احجز</a><a href="#reviews">آراء</a><a href="#loc">اللوكيشن</a><a href="#contact">التواصل</a></nav>
 <div class="tools">
 <button class="ib" id="themeBtn" type="button" aria-label="تغيير الثيم (فاتح/غامق)" title="فاتح / غامق"><span aria-hidden="true">◐</span></button>
 <button class="ib" id="accBtn" type="button" aria-label="حسابي"><span aria-hidden="true">☺</span><em id="accName"></em></button>
@@ -493,8 +503,8 @@ html[dir=rtl] .drawer{left:50%}
 </section>
 
 <section id="visit" class="visit reveal"><h2 class="sec">زورنا</h2>
-<div class="info"><div><h4>العنوان</h4><p>الإسماعيلية<br>الصفوة والمروة<br>جنب نادي الفروسية<br>مركز شباب المروة، برج ٣ (جنب مركز الشباب)</p><p style="margin-top:10px"><a class="btn line" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%81%D8%B1%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9%20%D9%85%D8%B5%D8%B1" target="_blank" rel="noopener">📍 افتح في الخرائط</a></p></div><div><h4>مواعيد الشغل</h4><p>اسألنا على واتساب</p></div></div>
-<h3 class="who">للتواصل: جلهوم إبراهيم</h3>
+<div class="info" id="loc"><div><h4>العنوان</h4><p>الإسماعيلية<br>الصفوة والمروة<br>جنب نادي الفروسية<br>مركز شباب المروة، برج ٣ (جنب مركز الشباب)</p><p style="margin-top:10px"><a class="btn line" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%81%D8%B1%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9%20%D9%85%D8%B5%D8%B1" target="_blank" rel="noopener">📍 افتح في الخرائط</a></p></div><div><h4>مواعيد الشغل</h4><p>اسألنا على واتساب</p></div></div>
+<h3 class="who" id="contact">للتواصل: جلهوم إبراهيم</h3>
 <div class="calls"><div class="callrow" dir="ltr"><b>01012047453</b><span><a class="cb" href="tel:+201012047453">اتصل</a><a class="cb wa" href="https://wa.me/201012047453">واتساب</a></span></div><div class="callrow" dir="ltr"><b>01004302440</b><span><a class="cb" href="tel:+201004302440">اتصل</a><a class="cb wa" href="https://wa.me/201004302440">واتساب</a></span></div></div>
 <div class="qr"><img src="19-qr.png" alt="QR كود لمنيو السطح" width="170" height="170" loading="lazy"><p>امسح الكود وافتح المنيو من موبايلك</p></div></section>
 </main>
@@ -543,5 +553,5 @@ html[dir=rtl] .drawer{left:50%}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n.js?v=5"></script><script src="app.js?v=9"></script>
+<script src="i18n.js?v=6"></script><script src="app.js?v=9"></script>
 </body></html>
