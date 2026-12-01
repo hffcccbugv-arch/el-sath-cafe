@@ -132,7 +132,7 @@ $('#coForm').addEventListener('submit',function(e){e.preventDefault();var f=e.ta
 
 /* receipt */
 var KIND={dinein:'في الكافيه',pickup:'استلام',delivery:'دليفري'},PAY={cash:'كاش',wallet:'محفظة كاش',instapay:'إنستا باي'};
-function fmtDate(d){try{return new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'})}catch(e){return d}}
+function fmtDate(d){try{return new Date(d).toLocaleString((window.i18nLoc?window.i18nLoc():'ar-EG'),{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'})}catch(e){return d}}
 function receiptHTML(o){var h='<div class="rcpt"><h4>السطح · El Sath</h4><div class="c">Rooftop Café</div><hr><div class="code">'+esc(o.code)+'</div><div class="c">'+esc(fmtDate(o.created_at))+'</div><hr>'+
  '<div class="r"><span>الاسم</span><span>'+esc(o.name)+'</span></div><div class="r"><span>الموبايل</span><span dir="ltr">'+esc(o.phone)+'</span></div><div class="r"><span>النوع</span><span>'+KIND[o.kind]+(o.table_no?' - طاولة '+esc(o.table_no):'')+'</span></div>'+(o.address?'<div class="r"><span>العنوان</span><span>'+esc(o.address)+'</span></div>':'')+'<div class="r"><span>الدفع</span><span>'+PAY[o.pay]+'</span></div><hr>'+
  (o.items||[]).map(function(i){return '<div class="r"><span>'+i.qty+' × '+esc(i.name)+'</span><span>'+Number(i.price*i.qty)+'</span></div>'}).join('')+'<hr>'+
