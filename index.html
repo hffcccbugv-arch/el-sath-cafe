@@ -251,8 +251,8 @@ details[open] summary::after{content:"−"}
 details p{padding:0 0 12px;color:var(--mut)}
 .scrim{position:fixed;inset:0;background:#000a;z-index:60;backdrop-filter:blur(2px)}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:var(--bg);border-inline-start:1px solid var(--ln);z-index:70;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .3s;visibility:hidden}
-html[dir=rtl] .drawer{inset-inline-end:auto;left:0;transform:translateX(-105%)}
-.drawer.open{transform:none;visibility:visible}
+html[dir=rtl] .drawer{inset-inline-end:auto;left:0}
+.drawer.open,html[dir=rtl] .drawer.open{transform:none;visibility:visible}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--ln)}
 .dh h3{font-family:"Reem Kufi",sans-serif;color:var(--gold);font-size:24px}
 .x{width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:22px;cursor:pointer}
