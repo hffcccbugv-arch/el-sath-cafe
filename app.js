@@ -44,7 +44,7 @@ function loadData(){
   sb.from('cafe_tables').select('*').order('id'),
   sb.from('reviews').select('name,rating,comment,created_at').eq('visible',true).order('created_at',{ascending:false}).limit(30)
  ]).then(function(r){
-  if(!r[0].error&&r[0].data&&r[0].data.length){S.products=r[0].data;S.live=true}
+  if(!r[0].error&&r[0].data&&r[0].data.length){S.products=r[0].data.sort(function(x,y){return CATORDER.indexOf(x.cat)-CATORDER.indexOf(y.cat)||x.sort-y.sort||x.id-y.id});S.live=true}
   if(!r[1].error)S.offers=r[1].data||[];
   renderTables(r[2].error?[]:r[2].data);renderReviews(r[3].error?[]:r[3].data)
  }).catch(function(){})}
