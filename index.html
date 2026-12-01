@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>السطح | El Sath Rooftop Café</title>
-<meta name="description" content="السطح، كافيه على السطح بقهوة بطعم أحلى. المنيو، اطلب أونلاين، احجز طاولة، وعرض الافتتاح: خصم 10% على المشروبات.">
+<title>السطح | El Sath</title>
+<meta name="description" content="السطح، كافيه على السطح بقهوة بطعم أحلى. المنيو، اطلب أونلاين، احجز طاولة، والعروض الحالية.">
 <meta name="theme-color" content="#0d0b09">
+<meta name="application-name" content="السطح">
+<meta name="apple-mobile-web-app-title" content="السطح">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="5-icon.svg" type="image/svg+xml">
+<link rel="icon" href="4-icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="1-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
@@ -306,13 +313,14 @@ body.lock{overflow:hidden}
 }
 @media(max-width:430px){.top{padding:8px 10px}.brand{font-size:24px}.ib em{display:none}.chips{top:57px}}
 html,body{overflow-x:clip}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="stage"><img src="23-cup2.jpg" alt="" width="548" height="362"><div class="st"><i></i><i></i><i></i></div></div><div class="word"><b>السطح</b><span>EL SATH · ROOFTOP CAFÉ</span></div></div>
 <header class="top">
 <a class="brand" href="#top">السطح</a>
-<nav aria-label="القائمة"><a href="#menu">المنيو</a><a href="#offers">العروض</a><a href="#book">احجز</a><a href="#reviews">آراء</a><a href="#visit">زورنا</a></nav>
+<nav aria-label="القائمة"><a href="#menu">المنيو</a><a href="#offers" id="navOffers" hidden>العروض</a><a href="#book">احجز</a><a href="#reviews">آراء</a><a href="#visit">زورنا</a></nav>
 <div class="tools">
 <button class="ib" id="themeBtn" type="button" aria-label="تغيير الثيم (فاتح/غامق)" title="فاتح / غامق"><span aria-hidden="true">◐</span></button>
 <button class="ib" id="accBtn" type="button" aria-label="حسابي"><span aria-hidden="true">☺</span><em id="accName"></em></button>
@@ -328,9 +336,9 @@ html,body{overflow-x:clip}
 <p class="tag">مكان مختلف .. وقهوة بطعم أحلى <span class="heart">♡</span></p>
 <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="cta"><a class="btn gold" href="#menu">اطلب دلوقتي</a><a class="btn line" href="#book">احجز طاولة</a></div>
-<a class="badge" href="#offers" aria-label="عرض الافتتاح"><span>عرض الافتتاح</span><b>10%</b><em>خصم</em></a>
+<a class="badge" id="badge" href="#offers" hidden></a>
 </section>
-<div class="ribbon" aria-hidden="true"><div><span>عرض الافتتاح: خصم 10% على جميع المشروبات ✦ مستنيينكم تنورونا ✦ السطح · El Sath ✦ </span><span>عرض الافتتاح: خصم 10% على جميع المشروبات ✦ مستنيينكم تنورونا ✦ السطح · El Sath ✦ </span><span>عرض الافتتاح: خصم 10% على جميع المشروبات ✦ مستنيينكم تنورونا ✦ السطح · El Sath ✦ </span></div></div>
+<div class="ribbon" id="ribbon" aria-hidden="true" hidden><div id="ribIn"></div></div>
 
 <section class="quick reveal" aria-label="طرق سريعة">
 <a href="#menu"><b>١</b><span>اختار من المنيو</span></a>
@@ -356,7 +364,7 @@ html,body{overflow-x:clip}
 <noscript><p class="empty">المنيو محتاج JavaScript. تقدر تتواصل معانا على واتساب.</p></noscript>
 </section>
 
-<section id="offers" class="offers reveal"><h2 class="sec">العروض</h2>
+<section id="offers" class="offers reveal" hidden><h2 class="sec">العروض</h2>
 <div id="offerList" class="olist"></div>
 <p class="note">عندك كود خصم؟ اكتبه في السلة قبل تأكيد الطلب.</p>
 </section>
@@ -390,7 +398,7 @@ html,body{overflow-x:clip}
 <section id="faq" class="faq reveal"><h2 class="sec">أسئلة شائعة</h2>
 <details><summary>إزاي أطلب؟</summary><p>اختار من المنيو، ضيف للسلة، واضغط تأكيد الطلب. الطلب بيوصل للكافيه على طول وهتاخد إيصال برقم الطلب.</p></details>
 <details><summary>الدفع بيتم إزاي؟</summary><p>كاش، أو تحويل على رقم كاش 01012047453، أو إنستا باي 01004302440.</p></details>
-<details><summary>عرض الافتتاح بيشمل إيه؟</summary><p>خصم 10% على جميع المشروبات. الأكلات (زي البطاطس) مش داخلة في الخصم.</p></details>
+<details><summary>العروض بتشمل إيه؟</summary><p>العروض الشغالة دلوقتي بتظهر في قسم العروض وفوق في الصفحة، والخصم بيتحسب تلقائي في السلة. الأكلات (زي البطاطس) مش داخلة في خصم المشروبات.</p></details>
 <details><summary>الحجز مؤكد على طول؟</summary><p>لأ، ده طلب حجز. الكافيه بيراجعه ويرد عليك.</p></details>
 <details><summary>محتاج حساب؟</summary><p>لأ، تقدر تطلب وتحجز كضيف. الحساب بيحفظ بياناتك وبيورّيك طلباتك وحجوزاتك القديمة، وبيخليك تكتب تقييم.</p></details>
 </section>
@@ -445,5 +453,5 @@ html,body{overflow-x:clip}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>
