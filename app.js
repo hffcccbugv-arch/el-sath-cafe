@@ -75,7 +75,7 @@ function renderMenu(){
  list.forEach(function(p,i){
   if(S.cat==='all'&&sort==='menu'&&!q&&p.cat!==lastCat){lastCat=p.cat;h+='<h3 class="catt">'+CATS[p.cat][0]+' '+({hot:'المشروبات الساخنة',cold:'المشروبات الباردة',tea:'الشاي',food:'الأكلات'})[p.cat]+'</h3>'}
   var pct=offerPct(p),n=qtyOf(p.id);
-  h+='<div class="pc" style="animation-delay:'+Math.min(i,10)*30+'ms"><div class="ico" aria-hidden="true">'+CATS[p.cat][0]+'</div><div class="tx"><h4>'+esc(p.name)+(pct?'<span class="tg">-'+pct+'%</span>':'')+'</h4><div class="pr">'+(pct?'<s class="old">'+nf(p.price)+'</s> <span class="nw">'+nf(p.price*(100-pct)/100)+'</span>':nf(p.price))+' <small>ج</small></div></div>'+
+  h+='<div class="pc" style="animation-delay:'+Math.min(i,10)*30+'ms"><div class="ico" aria-hidden="true">'+CATS[p.cat][0]+''+(p.image_url?'<img class="pi" src="'+esc(p.image_url)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</div><div class="tx"><h4>'+esc(p.name)+(pct?'<span class="tg">-'+pct+'%</span>':'')+'</h4><div class="pr">'+(pct?'<s class="old">'+nf(p.price)+'</s> <span class="nw">'+nf(p.price*(100-pct)/100)+'</span>':nf(p.price))+' <small>ج</small></div></div>'+
   (n?'<div class="qty" data-id="'+p.id+'"><button data-a="dec" aria-label="نقص">−</button><span>'+n+'</span><button data-a="inc" aria-label="زوّد">+</button></div>':'<button class="add" data-add="'+p.id+'" aria-label="ضيف '+esc(p.name)+' للسلة">+</button>')+'</div>'});
  g.innerHTML=h}
 $('#grid').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addItem(+a.dataset.add);return}var q=e.target.closest('.qty');if(q){var b=e.target.closest('button');if(b)changeQty(+q.dataset.id,b.dataset.a==='inc'?1:-1)}});
