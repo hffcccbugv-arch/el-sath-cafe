@@ -17,6 +17,9 @@ function msg(e){var m=(e&&e.message)||String(e||'');
  if(/bad coupon/.test(m))return 'كود الخصم غير صحيح أو منتهي';
  if(/item unavailable/.test(m))return 'في صنف في السلة مش متاح دلوقتي. حدّث السلة وجرب تاني.';
  if(/past date/.test(m))return 'اختار تاريخ النهارده أو بعده';
+ if(/bad area/.test(m))return 'منطقة التوصيل دي مش متاحة';
+ if(/need address/.test(m))return 'اكتب العنوان بالتفصيل';
+ if(/bad kind/.test(m))return 'نوع الطلب غلط';
  if(/Invalid login/i.test(m))return 'الإيميل أو الباسورد غلط';
  if(/already registered|already been registered/i.test(m))return 'الإيميل ده مسجل قبل كده. جرب تسجيل الدخول.';
  if(/Password should be/i.test(m))return 'الباسورد لازم يكون ٦ حروف على الأقل';
@@ -44,20 +47,24 @@ function loadData(){
   sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null),
   sb.from('cafe_tables').select('*').order('id'),
   sb.from('reviews').select('name,rating,comment,created_at').eq('visible',true).order('created_at',{ascending:false}).limit(30),
-  sb.from('settings').select('key,value')
+  sb.from('settings').select('key,value'),
+  sb.from('delivery_areas').select('id,name,fee').eq('active',true).order('fee')
  ]).then(function(r){
   if(!r[0].error&&r[0].data&&r[0].data.length){S.products=r[0].data.sort(function(x,y){return CATORDER.indexOf(x.cat)-CATORDER.indexOf(y.cat)||x.sort-y.sort||x.id-y.id});S.live=true}
   if(!r[1].error)S.offers=liveOffers(r[1].data);
   renderTables(r[2].error?[]:r[2].data);renderReviews(r[3].error?[]:r[3].data);
   if(!r[4].error){var op=(r[4].data||[]).filter(function(x){return x.key==='open'})[0];S.open=!op||op.value!=='false'}
+  if(!r[5].error)S.areas=r[5].data||[];
  }).catch(function(){})}
  return p.then(function(){
   if(!S.products.length){S.products=FALLBACK.map(function(f){return {id:f[0],cat:f[1],name:f[2],price:f[3],discountable:f[1]!=='food',available:true}})}
   S.cart=S.cart.filter(function(i){return S.products.some(function(p){return p.id===i.id})});
-  renderChips();renderMenu();renderOffers();renderCart();renderOpen()})}
+  renderChips();renderMenu();renderOffers();renderCart();renderOpen();fillAreas()})}
 
 function renderOpen(){var b=$('#closedBar');if(b)b.hidden=S.open!==false}
 function refreshSettings(){if(!sb)return;sb.from('settings').select('key,value').then(function(r){if(r.error)return;var op=(r.data||[]).filter(function(x){return x.key==='open'})[0];var v=!op||op.value!=='false';if(v!==S.open){S.open=v;renderOpen()}})}
+function fillAreas(){var s2=$('#coArea');if(s2)s2.innerHTML=(S.areas||[]).map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+' (+'+nf(a.fee)+' ج)</option>'}).join('');var d=$('#dlvOpt');if(d)d.hidden=!(S.areas||[]).length}
+function selFee(){var f=$('#coForm');if(!f||!f.kind||f.kind.value!=='delivery'||!f.area)return 0;var a=(S.areas||[]).filter(function(x){return String(x.id)===f.area.value})[0];return a?Number(a.fee):0}
 function liveOffers(d){var t=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});return (d||[]).filter(function(o){return !o.ends_on||o.ends_on>=t})}
 function refreshOffers(){if(!sb)return;sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null).then(function(r){if(r.error)return;var n=liveOffers(r.data);if(JSON.stringify(n)!==JSON.stringify(S.offers)){S.offers=n;renderOffers();renderMenu();renderCart()}})}
 setInterval(function(){refreshOffers();refreshSettings()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshOffers();refreshSettings()}});
@@ -126,9 +133,9 @@ function openCheckout(){closeOv(true);var f=$('#coForm');
  var pf=null;try{pf=JSON.parse(localStorage.getItem('es_prof')||'null')}catch(e){}
  if(S.user&&S.prof)pf=S.prof;if(pf){if(!f.name.value)f.name.value=pf.name||'';if(!f.phone.value)f.phone.value=pf.phone||''}
  renderSum();$('#coErr').textContent='';openOv($('#mCheckout'))}
-function renderSum(){var t=totals();$('#coSum').innerHTML=S.cart.map(function(i){var p=prod(i.id);return '<div class="trow"><span>'+i.qty+' × '+esc(p.name)+'</span><span>'+money(p.price*i.qty)+'</span></div>'}).join('')+(t.disc?'<div class="trow d"><span>خصم</span><span>-'+money(t.disc)+'</span></div>':'')+'<div class="trow t"><span>الإجمالي</span><span>'+money(t.total)+'</span></div>'}
+function renderSum(){var t=totals(),fee=selFee();$('#coSum').innerHTML=S.cart.map(function(i){var p=prod(i.id);return '<div class="trow"><span>'+i.qty+' × '+esc(p.name)+'</span><span>'+money(p.price*i.qty)+'</span></div>'}).join('')+(t.disc?'<div class="trow d"><span>خصم</span><span>-'+money(t.disc)+'</span></div>':'')+(fee?'<div class="trow"><span>التوصيل</span><span>'+money(fee)+'</span></div>':'')+'<div class="trow t"><span>الإجمالي</span><span>'+money(t.total+fee)+'</span></div>'}
 function payHint(){var v=$('#coForm').pay.value;$('#payHint').textContent=v==='cash'?'الدفع كاش عند الاستلام.':v==='wallet'?'حوّل على رقم كاش 01012047453 وابعت صورة التحويل على واتساب.':'حوّل على إنستا باي 01004302440 وابعت صورة التحويل على واتساب.'}
-$('#coForm').addEventListener('change',function(){var k=$('#coForm').kind.value;$('#tableRow').hidden=k!=='dinein';payHint()});payHint();
+$('#coForm').addEventListener('change',function(){var k=$('#coForm').kind.value;$('#tableRow').hidden=k!=='dinein';var dr=$('#dlvRow');if(dr)dr.hidden=k!=='delivery';payHint();renderSum()});payHint();
 function validPhone(p){return /^[0-9+\s-]{8,20}$/.test(p.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}))}
 function ar2en(s){return s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
 $('#coForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,err=$('#coErr');err.textContent='';
@@ -137,8 +144,10 @@ $('#coForm').addEventListener('submit',function(e){e.preventDefault();var f=e.ta
  if(!validPhone(phone)){err.textContent='اكتب رقم موبايل صحيح';f.phone.focus();return}
  if(!S.cart.length){err.textContent='السلة فاضية';return}
  if(!sb){err.textContent='الطلب أونلاين مش متاح دلوقتي. كلمنا على واتساب.';return}
+ var kind=f.kind.value,area=null,addr=null;
+ if(kind==='delivery'){area=f.area.value||null;addr=(f.address.value||'').trim();if(!area){err.textContent='اختار منطقة التوصيل';return}if(addr.length<5){err.textContent='اكتب العنوان بالتفصيل';f.address.focus();return}}
  var btn=$('#coBtn');btn.disabled=true;btn.textContent='بنبعت الطلب...';
- sb.rpc('place_order',{p_name:name,p_phone:phone,p_kind:f.kind.value,p_table:f.table.value.trim()||null,p_notes:f.notes.value.trim()||null,p_pay:f.pay.value,p_items:S.cart.map(function(i){return {id:i.id,qty:i.qty}}),p_coupon:S.coupon?S.coupon.code:null}).then(function(r){
+ sb.rpc('place_order',{p_name:name,p_phone:phone,p_kind:f.kind.value,p_table:f.table.value.trim()||null,p_notes:f.notes.value.trim()||null,p_pay:f.pay.value,p_items:S.cart.map(function(i){return {id:i.id,qty:i.qty}}),p_coupon:S.coupon?S.coupon.code:null,p_area:area?+area:null,p_address:addr}).then(function(r){
   btn.disabled=false;btn.textContent='تأكيد وإرسال الطلب';
   if(r.error){err.textContent=msg(r.error);return}
   try{localStorage.setItem('es_prof',JSON.stringify({name:name,phone:phone}));var h=JSON.parse(localStorage.getItem('es_hist')||'[]');h.unshift(r.data);localStorage.setItem('es_hist',JSON.stringify(h.slice(0,15)))}catch(x){}
@@ -150,7 +159,7 @@ function fmtDate(d){try{return new Date(d).toLocaleString((window.i18nLoc?window
 function receiptHTML(o){var h='<div class="rcpt"><h4>السطح · El Sath</h4><div class="c">Rooftop Café</div><hr><div class="code">'+esc(o.code)+'</div><div class="c">'+esc(fmtDate(o.created_at))+'</div><hr>'+
  '<div class="r"><span>الاسم</span><span>'+esc(o.name)+'</span></div><div class="r"><span>الموبايل</span><span dir="ltr">'+esc(o.phone)+'</span></div><div class="r"><span>النوع</span><span>'+KIND[o.kind]+(o.table_no?' - طاولة '+esc(o.table_no):'')+'</span></div>'+(o.address?'<div class="r"><span>العنوان</span><span>'+esc(o.address)+'</span></div>':'')+'<div class="r"><span>الدفع</span><span>'+PAY[o.pay]+'</span></div><hr>'+
  (o.items||[]).map(function(i){return '<div class="r"><span>'+i.qty+' × '+esc(i.name)+'</span><span>'+Number(i.price*i.qty)+'</span></div>'}).join('')+'<hr>'+
- '<div class="r"><span>المجموع</span><span>'+Number(o.subtotal)+'</span></div>'+(Number(o.discount)?'<div class="r"><span>الخصم</span><span>-'+Number(o.discount)+'</span></div>':'')+'<div class="r tt"><span>الإجمالي</span><span>'+Number(o.total)+' ج</span></div>'+(o.notes?'<hr><div>ملاحظات: '+esc(o.notes)+'</div>':'')+'<hr><div class="c">شكراً لزيارتكم ♡</div><div class="c">01012047453</div></div>';return h}
+ '<div class="r"><span>المجموع</span><span>'+Number(o.subtotal)+'</span></div>'+(Number(o.discount)?'<div class="r"><span>الخصم</span><span>-'+Number(o.discount)+'</span></div>':'')+(Number(o.fee)?'<div class="r"><span>التوصيل</span><span>'+Number(o.fee)+'</span></div>':'')+'<div class="r tt"><span>الإجمالي</span><span>'+Number(o.total)+' ج</span></div>'+(o.notes?'<hr><div>ملاحظات: '+esc(o.notes)+'</div>':'')+'<hr><div class="c">شكراً لزيارتكم ♡</div><div class="c">01012047453</div></div>';return h}
 function showReceipt(o){S.last=o;$('#rcBody').innerHTML=receiptHTML(o);
  var lines=['أهلاً السطح، دي نسخة من طلبي','رقم الطلب: '+o.code].concat((o.items||[]).map(function(i){return i.qty+' × '+i.name})).concat(['الإجمالي: '+o.total+' ج','الدفع: '+PAY[o.pay]]);
  $('#rcWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
@@ -207,11 +216,12 @@ $('#accBtn').addEventListener('click',function(){openAccount(S.user?'me':'login'
 function renderAccount(tab){var b=$('#acBody');$('#acT').textContent=S.user?'حسابي':'تسجيل الدخول';
  if(!sb){b.innerHTML='<p class="empty">الحسابات مش متاحة دلوقتي.</p>';return}
  if(S.user){b.innerHTML='<p><b>'+esc((S.prof&&S.prof.name)||'')+'</b><br><small dir="ltr">'+esc(S.user.email)+'</small></p><div class="tabs" style="margin-top:12px"><button data-t="orders" class="on">طلباتي</button><button data-t="books">حجوزاتي</button><button data-t="prof">بياناتي</button></div><div id="acList"></div><div class="acts" style="margin-top:14px">'+(S.isAdmin?'<a class="btn gold" href="admin.html">لوحة الإدارة</a>':'')+'<button class="btn line" id="logout" type="button">تسجيل خروج</button></div>';showOrders();return}
- b.innerHTML='<div class="tabs"><button data-t="login" class="'+(tab==='login'?'on':'')+'">دخول</button><button data-t="signup" class="'+(tab==='signup'?'on':'')+'">حساب جديد</button></div><form id="authForm" class="form" novalidate>'+(tab==='signup'?'<label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" maxlength="20" dir="ltr" autocomplete="tel"></label>':'')+'<label>الإيميل<input name="email" type="email" required dir="ltr" autocomplete="email"></label><label>الباسورد<input name="pw" type="password" required minlength="6" autocomplete="'+(tab==='signup'?'new-password':'current-password')+'" dir="ltr"></label><p class="err" id="authErr" role="alert"></p><button class="btn gold" type="submit">'+(tab==='signup'?'إنشاء حساب':'دخول')+'</button></form>'}
-$('#acBody').addEventListener('click',function(e){var t=e.target.closest('button[data-t]');if(t){var k=t.dataset.t;if(k==='login'||k==='signup')return renderAccount(k);$$('.tabs button',$('#acBody')).forEach(function(x){x.classList.toggle('on',x===t)});if(k==='orders')showOrders();else if(k==='books')showBooks();else showProf()}
+ b.innerHTML='<div class="tabs"><button data-t="login" class="'+(tab==='login'?'on':'')+'">دخول</button><button data-t="signup" class="'+(tab==='signup'?'on':'')+'">حساب جديد</button><button data-t="track" class="'+(tab==='track'?'on':'')+'">تتبع طلب</button></div>'+(tab==='track'?'<form id="trackForm" class="form" novalidate><label>رقم الموبايل<input name="phone" required inputmode="tel" maxlength="20" dir="ltr" autocomplete="tel"></label><p class="small">هتلاقي هنا حالة طلبك وتاريخه.</p><button class="btn gold" type="submit">تتبع</button></form><div id="trackRes"></div>':'<form id="authForm" class="form" novalidate>'+(tab==='signup'?'<label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" maxlength="20" dir="ltr" autocomplete="tel"></label>':'')+'<label>الإيميل<input name="email" type="email" required dir="ltr" autocomplete="email"></label><label>الباسورد<input name="pw" type="password" required minlength="6" autocomplete="'+(tab==='signup'?'new-password':'current-password')+'" dir="ltr"></label><p class="err" id="authErr" role="alert"></p><button class="btn gold" type="submit">'+(tab==='signup'?'إنشاء حساب':'دخول')+'</button></form>')}
+$('#acBody').addEventListener('click',function(e){var t=e.target.closest('button[data-t]');if(t){var k=t.dataset.t;if(k==='login'||k==='signup'||k==='track')return renderAccount(k);$$('.tabs button',$('#acBody')).forEach(function(x){x.classList.toggle('on',x===t)});if(k==='orders')showOrders();else if(k==='books')showBooks();else showProf()}
  if(e.target.id==='logout')sb.auth.signOut().then(function(){toast('تم تسجيل الخروج');closeOv()});
  var re=e.target.closest('[data-reorder]');if(re){var o=(S.myOrders||[])[+re.dataset.reorder];if(o){S.cart=[];(o.items||[]).forEach(function(i){if(prod(i.id))S.cart.push({id:i.id,qty:i.qty})});afterCart();closeOv(true);renderCart();openOv($('#cart'))}}});
 $('#acBody').addEventListener('submit',function(e){if(e.target.id==='profForm'){e.preventDefault();var f=e.target;sb.from('profiles').upsert({id:S.user.id,name:f.name.value.trim(),phone:f.phone.value.trim()}).then(function(r){var m=$('#profMsg');if(r.error){m.className='err';m.textContent=msg(r.error)}else{S.prof={name:f.name.value.trim(),phone:f.phone.value.trim()};$('#accName').textContent=S.prof.name.split(' ')[0];m.className='err ok';m.textContent='اتحفظت'}});return}
+ if(e.target.id==='trackForm'){e.preventDefault();var tf=e.target,ph=ar2en(tf.phone.value.trim()),res=$('#trackRes');if(!validPhone(ph)){res.innerHTML='<p class="err">اكتب رقم موبايل صحيح</p>';return}res.innerHTML='<p class="empty">بندور...</p>';if(!sb){res.innerHTML='<p class="err">التتبع مش متاح دلوقتي</p>';return}sb.rpc('track_orders',{p_phone:ph}).then(function(r){if(r.error){res.innerHTML='<p class="err">'+msg(r.error)+'</p>';return}var L=(r.data||[]);if(!L.length){res.innerHTML='<p class="empty">مفيش طلبات على الرقم ده</p>';return}var TR={new:'جديد',preparing:'بيتحضّر',ready:'جاهز ✓',done:'اتسلّم',cancelled:'ملغي'};res.innerHTML=L.map(function(o){return '<div class="ol" style="border:1px solid var(--ln);border-radius:10px;padding:10px;margin-top:8px"><b>'+esc(o.code)+'</b> <span class="tg">'+TR[o.status]+'</span><br><small>'+fmtDate(o.created_at)+' · '+KIND[o.kind]+' · '+Number(o.total)+' ج</small><br><small>'+(o.items||[]).map(function(i){return esc(i.qty+' × '+i.name)}).join(' · ')+'</small></div>'}).join('')});return}
  if(e.target.id!=='authForm')return;e.preventDefault();var f=e.target,err=$('#authErr'),signup=!!f.name;err.textContent='';
  var email=f.email.value.trim(),pw=f.pw.value;if(!email||pw.length<6){err.textContent='اكتب الإيميل وباسورد ٦ حروف على الأقل';return}
  var b=f.querySelector('button');b.disabled=true;
