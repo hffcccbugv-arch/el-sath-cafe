@@ -40,23 +40,27 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOv()});
 function loadData(){
  var p=Promise.resolve();
  if(sb){p=Promise.all([
-  sb.from('products').select('id,cat,name,price,discountable,sort,image_url').eq('active',true).order('cat').order('sort').order('id'),
+  sb.from('products').select('id,cat,name,price,discountable,sort,image_url,available').eq('active',true).order('cat').order('sort').order('id'),
   sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null),
   sb.from('cafe_tables').select('*').order('id'),
-  sb.from('reviews').select('name,rating,comment,created_at').eq('visible',true).order('created_at',{ascending:false}).limit(30)
+  sb.from('reviews').select('name,rating,comment,created_at').eq('visible',true).order('created_at',{ascending:false}).limit(30),
+  sb.from('settings').select('key,value')
  ]).then(function(r){
   if(!r[0].error&&r[0].data&&r[0].data.length){S.products=r[0].data.sort(function(x,y){return CATORDER.indexOf(x.cat)-CATORDER.indexOf(y.cat)||x.sort-y.sort||x.id-y.id});S.live=true}
   if(!r[1].error)S.offers=liveOffers(r[1].data);
-  renderTables(r[2].error?[]:r[2].data);renderReviews(r[3].error?[]:r[3].data)
+  renderTables(r[2].error?[]:r[2].data);renderReviews(r[3].error?[]:r[3].data);
+  if(!r[4].error){var op=(r[4].data||[]).filter(function(x){return x.key==='open'})[0];S.open=!op||op.value!=='false'}
  }).catch(function(){})}
  return p.then(function(){
-  if(!S.products.length){S.products=FALLBACK.map(function(f){return {id:f[0],cat:f[1],name:f[2],price:f[3],discountable:f[1]!=='food'}})}
+  if(!S.products.length){S.products=FALLBACK.map(function(f){return {id:f[0],cat:f[1],name:f[2],price:f[3],discountable:f[1]!=='food',available:true}})}
   S.cart=S.cart.filter(function(i){return S.products.some(function(p){return p.id===i.id})});
-  renderChips();renderMenu();renderOffers();renderCart()})}
+  renderChips();renderMenu();renderOffers();renderCart();renderOpen()})}
 
+function renderOpen(){var b=$('#closedBar');if(b)b.hidden=S.open!==false}
+function refreshSettings(){if(!sb)return;sb.from('settings').select('key,value').then(function(r){if(r.error)return;var op=(r.data||[]).filter(function(x){return x.key==='open'})[0];var v=!op||op.value!=='false';if(v!==S.open){S.open=v;renderOpen()}})}
 function liveOffers(d){var t=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});return (d||[]).filter(function(o){return !o.ends_on||o.ends_on>=t})}
 function refreshOffers(){if(!sb)return;sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null).then(function(r){if(r.error)return;var n=liveOffers(r.data);if(JSON.stringify(n)!==JSON.stringify(S.offers)){S.offers=n;renderOffers();renderMenu();renderCart()}})}
-setInterval(refreshOffers,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshOffers()});
+setInterval(function(){refreshOffers();refreshSettings()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshOffers();refreshSettings()}});
 /* menu */
 function renderChips(){var c=$('#chips');var counts={all:S.products.length};S.products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1});
  var h='<button class="chip'+(S.cat==='all'?' on':'')+'" data-c="all" role="tab">الكل<small>'+counts.all+'</small></button>';
@@ -74,9 +78,9 @@ function renderMenu(){
  var h='',lastCat='';
  list.forEach(function(p,i){
   if(S.cat==='all'&&sort==='menu'&&!q&&p.cat!==lastCat){lastCat=p.cat;h+='<h3 class="catt">'+CATS[p.cat][0]+' '+({hot:'المشروبات الساخنة',cold:'المشروبات الباردة',tea:'الشاي',food:'الأكلات'})[p.cat]+'</h3>'}
-  var pct=offerPct(p),n=qtyOf(p.id);
-  h+='<div class="pc" style="animation-delay:'+Math.min(i,10)*30+'ms"><div class="ico" aria-hidden="true">'+CATS[p.cat][0]+''+(p.image_url?'<img class="pi" src="'+esc(p.image_url)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</div><div class="tx"><h4>'+esc(p.name)+(pct?'<span class="tg">-'+pct+'%</span>':'')+'</h4><div class="pr">'+(pct?'<s class="old">'+nf(p.price)+'</s> <span class="nw">'+nf(p.price*(100-pct)/100)+'</span>':nf(p.price))+' <small>ج</small></div></div>'+
-  (n?'<div class="qty" data-id="'+p.id+'"><button data-a="dec" aria-label="نقص">−</button><span>'+n+'</span><button data-a="inc" aria-label="زوّد">+</button></div>':'<button class="add" data-add="'+p.id+'" aria-label="ضيف '+esc(p.name)+' للسلة">+</button>')+'</div>'});
+  var pct=offerPct(p),n=qtyOf(p.id),oos=p.available===false;
+  h+='<div class="pc'+(oos?' oos':'')+'" style="animation-delay:'+Math.min(i,10)*30+'ms"><div class="ico" aria-hidden="true">'+CATS[p.cat][0]+''+(p.image_url?'<img class="pi" src="'+esc(p.image_url)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</div><div class="tx"><h4>'+esc(p.name)+(pct?'<span class="tg">-'+pct+'%</span>':'')+'</h4><div class="pr">'+(pct?'<s class="old">'+nf(p.price)+'</s> <span class="nw">'+nf(p.price*(100-pct)/100)+'</span>':nf(p.price))+' <small>ج</small></div></div>'+
+  (oos?'<span class="oosb">نفد النهارده</span>':n?'<div class="qty" data-id="'+p.id+'"><button data-a="dec" aria-label="نقص">−</button><span>'+n+'</span><button data-a="inc" aria-label="زوّد">+</button></div>':'<button class="add" data-add="'+p.id+'" aria-label="ضيف '+esc(p.name)+' للسلة">+</button>')+'</div>'});
  g.innerHTML=h}
 $('#grid').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addItem(+a.dataset.add);return}var q=e.target.closest('.qty');if(q){var b=e.target.closest('button');if(b)changeQty(+q.dataset.id,b.dataset.a==='inc'?1:-1)}});
 function addItem(id){var i=S.cart.filter(function(x){return x.id===id})[0];if(i)i.qty=Math.min(50,i.qty+1);else S.cart.push({id:id,qty:1});afterCart();var cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
