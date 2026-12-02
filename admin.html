@@ -112,7 +112,7 @@ html{color-scheme:dark}
 var sb=window.supabase.createClient('https://tvbbtwlmbwxpzhebpopf.supabase.co','sb_publishable_q9Xzr3e8ZLVAR0tm_1ljhw_gSeXXNuq');
 var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var ST={new:'جديد',preparing:'بيتحضّر',ready:'جاهز',done:'تم',cancelled:'ملغي',confirmed:'مؤكد'},KIND={dinein:'في الكافيه',pickup:'استلام',delivery:'دليفري'},PAY={cash:'كاش',wallet:'محفظة',instapay:'إنستا باي',visa:'فيزا'};
+var ST={new:'🔴 جديد',preparing:'🔥 بيتحضّر',ready:'✅ جاهز',done:'✔ تم',cancelled:'✖ ملغي',confirmed:'✓ مؤكد'},KIND={dinein:'☕ في الكافيه',pickup:'🥡 استلام',delivery:'🛵 دليفري'},PAY={cash:'💵 كاش',wallet:'👛 محفظة',instapay:'⚡ إنستا باي',visa:'💳 فيزا'};
 var CATN={hot:'ساخن',cold:'بارد',tea:'شاي',food:'أكلات'};
 var D={orders:[],books:[],products:[],offers:[],tables:[],reviews:[],profiles:[],customers:[],settings:[],fees:[],expenses:[],shifts:[],inv:[],staff:[],areas:[]},tab='orders',seen=null,acked={},sound=true,ac=null,user=null,timer=null,chan=null;
 function fd(d){try{return new Date(d).toLocaleString((window.i18nLoc?window.i18nLoc():'ar-EG'),{dateStyle:'short',timeStyle:'short',timeZone:'Africa/Cairo'})}catch(e){return d}}
@@ -147,7 +147,7 @@ function newCount(){return D.orders.filter(function(o){return o.status==='new'})
 function lowCount(){return D.inv.filter(function(x){return Number(x.qty)<=Number(x.min_qty)}).length}
 function updTitle(){var n=newCount()+D.books.filter(function(b){return b.status==='new'}).length;document.title=(n?'('+n+') ':'')+'إدارة السطح'}
 function render(){updTitle();gRender();
- var T=[['orders','الطلبات',newCount()],['books','الحجوزات',D.books.filter(function(b){return b.status==='new'}).length],['menu','المنيو والأسعار'],['offers','العروض والكوبونات'],['areas','الدليفري'],['opts','الإضافات'],['tables','الطاولات'],['reviews','التقييمات'],['cust','العملاء'],['drawer','الخزنة'],['inv','المخزون',lowCount()],['staff','الموظفين'],['rep','التقارير']];
+ var T=[['orders','🧾 الطلبات',newCount()],['books','📅 الحجوزات',D.books.filter(function(b){return b.status==='new'}).length],['menu','☕ المنيو والأسعار'],['offers','🏷️ العروض والكوبونات'],['areas','🛵 الدليفري'],['opts','➕ الإضافات'],['tables','🪑 الطاولات'],['reviews','⭐ التقييمات'],['cust','👥 العملاء'],['drawer','💰 الخزنة'],['inv','📦 المخزون',lowCount()],['staff','👔 الموظفين'],['rep','📊 التقارير']];
  $('#nav').innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>'}).join('');
  var m=$('#main');if(m.contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&tab!=='orders'&&tab!=='books'&&tab!=='cust')return;
  ({orders:vOrders,books:vBooks,menu:vMenu,offers:vOffers,areas:vAreas,opts:vOpts,tables:vTables,reviews:vReviews,cust:vCust,drawer:vDrawer,inv:vInv,staff:vStaff,rep:vRep})[tab](m);
@@ -370,6 +370,7 @@ function vRep(m){var days={},items={};D.orders.forEach(function(o){if(o.status==
  m.innerHTML='<div class="box"><b>الأرباح (مبيعات − مصاريف)</b><div class="stats">'+statBox(num(r0.p)+' ج','صافي النهارده')+statBox(num(r7.p)+' ج','صافي آخر 7 أيام')+statBox(num(r30.p)+' ج','صافي آخر 30 يوم')+'</div><table><tr><th>الفترة</th><th>طلبات</th><th>مبيعات</th><th>مصاريف</th><th>صافي</th></tr>'+prow('النهارده',r0)+prow('آخر 7 أيام',r7)+prow('آخر 30 يوم',r30)+'</table></div>'
 +'<div class="box"><b>المبيعات اليومية</b><table><tr><th>اليوم</th><th>طلبات</th><th>مبيعات</th><th>مصاريف</th><th>صافي</th></tr>'+(ds.map(function(d){var p=days[d].s-days[d].e;return '<tr><td>'+d+'</td><td>'+days[d].n+'</td><td>'+num(days[d].s)+' ج</td><td>'+num(days[d].e)+' ج</td><td'+(p<0?' style="color:#ff9a9a"':'')+'>'+num(p)+' ج</td></tr>'}).join('')||'<tr><td colspan="5">لسه مفيش بيانات.</td></tr>')+'</table></div><div class="box"><b>الأكتر طلباً</b><table>'+its.map(function(n){return '<tr><td>'+esc(n)+'</td><td>'+items[n]+'</td></tr>'}).join('')+'</table></div><div class="box"><button class="btn g" id="pDay2">🖨 طباعة تقرير النهارده</button></div>';
  var pb=$('#pDay2');if(pb)pb.onclick=function(){printDayReport(today())}}
+var __st=document.createElement('style');__st.textContent='@keyframes _fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}#main .box,#main .oc{animation:_fadeUp .3s ease both}';document.head.appendChild(__st);
 init();
 })();
 
