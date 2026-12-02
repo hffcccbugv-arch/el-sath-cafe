@@ -40,7 +40,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOv()});
 function loadData(){
  var p=Promise.resolve();
  if(sb){p=Promise.all([
-  sb.from('products').select('id,cat,name,price,discountable,sort').eq('active',true).order('cat').order('sort').order('id'),
+  sb.from('products').select('id,cat,name,price,discountable,sort,image_url').eq('active',true).order('cat').order('sort').order('id'),
   sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null),
   sb.from('cafe_tables').select('*').order('id'),
   sb.from('reviews').select('name,rating,comment,created_at').eq('visible',true).order('created_at',{ascending:false}).limit(30)
