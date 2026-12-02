@@ -155,11 +155,17 @@ function printReceipt(o){$('#printarea').innerHTML=receiptHTML(o);setTimeout(fun
 $('#rcPrint').addEventListener('click',function(){if(S.last)printReceipt(S.last)});
 
 /* booking */
-(function(){var d=$('#bookForm').date,t=new Date(Date.now()+2*3600e3).toISOString().slice(0,10);d.min=t;d.value=t})();
+(function(){var f=$('#bookForm'),d=f.date,t=new Date(Date.now()+2*3600e3).toISOString().slice(0,10);d.min=t;d.value=t;
+ function iso(add){return new Date(Date.now()+2*3600e3+add*86400e3).toISOString().slice(0,10)}
+ $('#dayChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[...this.children].forEach(function(x){x.classList.toggle('on',x===b)});
+  if(b.dataset.day==='x'){d.hidden=false;d.focus();if(d.value<d.min)d.value=d.min}else{d.hidden=true;d.value=iso(+b.dataset.day)}});
+ $('#timeChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[...this.children].forEach(function(x){x.classList.toggle('on',x===b)});
+  var t=f.time;if(b.dataset.t==='x'){t.hidden=false;t.focus()}else{t.hidden=true;t.value=b.dataset.t}});
+ var pv=$('#partyV');f.querySelector('.step').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=Math.min(30,Math.max(1,(+f.party.value||2)+(+b.dataset.d)));f.party.value=v;pv.textContent=v});})();
 $('#bookForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,err=$('#bookErr');err.className='err';err.textContent='';
  var name=f.name.value.trim(),phone=ar2en(f.phone.value.trim());
- if(!name){err.textContent='اكتب اسمك';return}if(!validPhone(phone)){err.textContent='اكتب رقم موبايل صحيح';return}
- if(!f.date.value||!f.time.value){err.textContent='اختار اليوم والساعة';return}
+ if(!name){err.textContent='اكتب اسمك وباقي الحجز جاهز';return}if(!validPhone(phone)){err.textContent='اكتب رقم موبايل صحيح وباقي الحجز جاهز';return}
+ if(!f.date.value)f.date.value=f.date.min;if(f.date.value<f.date.min)f.date.value=f.date.min;if(!f.time.value)f.time.value='20:00';
  if(!sb){err.textContent='الحجز أونلاين مش متاح دلوقتي. كلمنا على واتساب.';return}
  var b=f.querySelector('button');b.disabled=true;
  sb.rpc('place_booking',{p_name:name,p_phone:phone,p_date:f.date.value,p_time:f.time.value,p_party:+f.party.value||2,p_notes:f.notes.value.trim()||null}).then(function(r){b.disabled=false;
