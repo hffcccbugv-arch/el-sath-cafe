@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><script>try{if(localStorage.getItem('els_lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
 <title>السطح | El Sath</title>
 <meta name="description" content="السطح، كافيه على السطح بقهوة بطعم أحلى. المنيو، اطلب أونلاين، احجز طاولة، والعروض الحالية.">
 <meta name="theme-color" content="#0d0b09">
@@ -316,7 +316,6 @@ html,body{overflow-x:clip}
 [hidden]{display:none!important}
 .pc .pr s.old,.ci s.old{color:var(--mut);font-weight:400;font-size:.72em;text-decoration:line-through;opacity:.8}
 .pc .pr .nw{color:#ff7a59}
-
 /* comfort palette + menu polish (dark theme colors; layout is global) */
 :root:not([data-theme=light]){--bg:#14110d;--card:#1e1a14;--gold:#d8b169;--gold2:#b98f45;--tx:#ebe0cb;--mut:#a89c85;--ln:#372d1f;--red:#b5473c;--grn:#4f9d6e}
 :root:not([data-theme=light]) body{background:radial-gradient(1200px 600px at 50% -10%,#1d1810,transparent),#14110d}
@@ -460,6 +459,11 @@ small.op{display:block;color:var(--mut,#9c9484);font-size:12px;margin-top:2px}
 #coFees{display:contents}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:var(--tx);-webkit-box-shadow:0 0 0 1000px var(--inp) inset;box-shadow:0 0 0 1000px var(--inp) inset;caret-color:var(--tx);transition:background-color 999999s ease-out}
 
+/* contrast hardening vs Chrome Auto Dark Mode (Dec 2) */
+html{color-scheme:dark}
+@media (forced-colors:active){.btn,.seg span,.seg button,.chips button,nav button{forced-color-adjust:none}}
+.btn.gold,.btn.g,.seg input:checked+span,.seg button.on,.chips button.on,nav button.on,.ribbon,.board h3{color:#160e02!important;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -581,7 +585,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <label><input type="radio" name="kind" value="dinein" checked><span>في الكافيه</span></label>
 <label><input type="radio" name="kind" value="pickup"><span>استلام</span></label><label id="dlvOpt" hidden><input type="radio" name="kind" value="delivery"><span>دليفري</span></label></fieldset>
 <label id="tableRow">رقم الطاولة (اختياري)<input name="table" maxlength="10" inputmode="numeric"></label>
-<div id="dlvRow" hidden><label>منطقة التوصيل<select name="area" id="coArea"></select></label><label>العنوان بالتفصيل<input name="address" maxlength="200" placeholder="اسم الشارع، رقم العمارة، علامة مميزة"></label></div>
+<div id="dlvRow" hidden><p class="small">رسوم التوصيل ٣٥ جنيه. لو منطقتك أبعد، هنبلغك بالرسوم الزيادة على واتساب</p><label>العنوان بالتفصيل<input name="address" maxlength="200" placeholder="اسم الشارع، رقم العمارة، علامة مميزة"></label></div>
 <fieldset class="seg"><legend>الدفع</legend>
 <label><input type="radio" name="pay" value="cash" checked><span>كاش</span></label>
 <label><input type="radio" name="pay" value="wallet"><span>محفظة (كاش)</span></label>
@@ -607,5 +611,5 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n.js?v=15"></script><script src="app.js?v=23"></script>
+<script src="i18n.js?v=16"></script><script src="app.js?v=24"></script>
 </body></html>
