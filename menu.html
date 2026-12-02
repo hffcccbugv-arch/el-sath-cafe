@@ -41,7 +41,7 @@ a.line{border:1px solid var(--gold);color:var(--gold)}
 var SBU='https://tvbbtwlmbwxpzhebpopf.supabase.co',SBK='sb_publishable_q9Xzr3e8ZLVAR0tm_1ljhw_gSeXXNuq';
 var CATS={hot:['☕','المشروبات الساخنة'],cold:['🧊','المشروبات الباردة'],tea:['🍵','الشاي'],food:['🍟','الأكلات']};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function nf(n){return (Math.round(n*100)/100).toLocaleString('ar-EG')}
+function nf(n){var l=(document.documentElement.lang==='en')?'en-EG':'ar-EG';var v=Math.round(n*100)/100;return v.toLocaleString(l,{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
 var sb=supabase.createClient(SBU,SBK);
 Promise.all([
  sb.from('products').select('id,cat,name,price,discountable,sort,image_url').eq('active',true).order('cat').order('sort').order('id'),
