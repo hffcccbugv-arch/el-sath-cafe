@@ -413,6 +413,13 @@ html[dir=rtl] .drawer{left:50%}
  .chips{top:92px}
 }
 
+/* product photos */
+.pc .ico{position:relative;overflow:hidden}
+.pc .ico img.pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+footer .credits{display:block;margin-top:8px;font-size:12px;opacity:.65}
+footer .credits summary{cursor:pointer}
+footer .credits a{color:inherit}
+
 </style>
 </head>
 <body>
@@ -508,7 +515,7 @@ html[dir=rtl] .drawer{left:50%}
 <div class="calls"><div class="callrow" dir="ltr"><b>01012047453</b><span><a class="cb" href="tel:+201012047453">اتصل</a><a class="cb wa" href="https://wa.me/201012047453">واتساب</a></span></div><div class="callrow" dir="ltr"><b>01004302440</b><span><a class="cb" href="tel:+201004302440">اتصل</a><a class="cb wa" href="https://wa.me/201004302440">واتساب</a></span></div></div>
 <div class="qr"><img src="19-qr.png" alt="QR كود لمنيو السطح" width="170" height="170" loading="lazy"><p>امسح الكود وافتح المنيو من موبايلك</p></div></section>
 </main>
-<footer><p class="big">مستنيينكم تنورونا ♡</p><p>© السطح · El Sath Rooftop Café</p></footer>
+<footer><p class="big">مستنيينكم تنورونا ♡</p><p>© السطح · El Sath Rooftop Café</p><details class="credits"><summary>مصادر صور المنتجات (ويكيميديا كومنز، رخص حرة)</summary><p><a href="https://commons.wikimedia.org/wiki/File%3ABak%C4%B1rcezve-fincan.jpg" target="_blank" rel="noopener">1</a> CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File%3AA_small_cup_of_coffee.JPG" target="_blank" rel="noopener">2</a> CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File%3ACoffee_with_milk_%28563800%29.jpg" target="_blank" rel="noopener">3</a> CC0 · <a href="https://commons.wikimedia.org/wiki/File%3ACappuccino-cup_20230110_103258.jpg" target="_blank" rel="noopener">4</a> CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File%3ACaffe_Latte_at_Pulse_Cafe.jpg" target="_blank" rel="noopener">5</a> CC0 · <a href="https://commons.wikimedia.org/wiki/File%3ACaff%C3%A8_Mocha_by_Phil.jpg" target="_blank" rel="noopener">6</a> CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File%3AStudying_with_hot_chocolate.jpg" target="_blank" rel="noopener">7</a> CC0 · <a href="https://commons.wikimedia.org/wiki/File%3ATea_in_Azerbaijani_national_Armudu_glass.jpg" target="_blank" rel="noopener">8</a> CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File%3AA_glass_of_Ipoh_iced_white_coffee.jpg" target="_blank" rel="noopener">9</a> CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File%3AIced_latte_-_Sugardough_2025-07-01.jpg" target="_blank" rel="noopener">10</a> CC0 · <a href="https://commons.wikimedia.org/wiki/File%3AIced_Mocha_-_Granny%27s_Caf%C3%A9_2024-08-21.jpg" target="_blank" rel="noopener">11</a> CC0 · <a href="https://commons.wikimedia.org/wiki/File%3ASome_sort_of_caramel_iced_latte_at_Cafe_Reno_%287994954708%29.jpg" target="_blank" rel="noopener">12</a> CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File%3AFrisch_aufgebr%C3%BChter_EarlGrey_Tee.jpg" target="_blank" rel="noopener">13</a> CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File%3AGreen_Tea_in_Turkish_Cup_and_Saucer_04.jpg" target="_blank" rel="noopener">14</a> CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File%3AMint-tea.jpg" target="_blank" rel="noopener">15</a> CC0 · <a href="https://commons.wikimedia.org/wiki/File%3AJasmine_tea_in_a_glass_%288658148091%29.jpg" target="_blank" rel="noopener">16</a> CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File%3AFrench_fries_at_Chez_Jolie.jpg" target="_blank" rel="noopener">17</a> CC BY-SA 4.0</p></details></footer>
 <a class="fab" href="https://wa.me/201012047453" aria-label="واتساب"><span>واتساب</span></a>
 <div class="cbbar" id="cbBar" hidden><div class="cblines" id="cbLines"></div><div class="cbhead"><b id="cbN">0</b><span id="cbT"></span><button class="btn gold" id="cbGo" type="button">كمّل الطلب</button><button class="cbx" id="cbTg" type="button" aria-label="تفاصيل السلة">▾</button></div></div>
 
@@ -553,5 +560,5 @@ html[dir=rtl] .drawer{left:50%}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n.js?v=6"></script><script src="app.js?v=9"></script>
+<script src="i18n.js?v=6"></script><script src="app.js?v=10"></script>
 </body></html>
