@@ -47,7 +47,7 @@ Promise.all([
  sb.from('products').select('id,cat,name,price,discountable,sort,image_url').eq('active',true).order('cat').order('sort').order('id'),
  sb.from('offers').select('id,title,percent,apply_to,ends_on').eq('active',true).is('code',null)
 ]).then(function(r){
- var prods=r[0].data||[],offs=r[1].data||[];
+ var ORD={hot:0,cold:1,tea:2,food:3};var prods=(r[0].data||[]).sort(function(a,b){return ORD[a.cat]-ORD[b.cat]||a.sort-b.sort||a.id-b.id}),offs=r[1].data||[];
  if(offs.length){var top=offs.slice().sort(function(a,b){return b.percent-a.percent})[0];
   document.getElementById('offers').innerHTML='<div class="off">'+esc(top.title)+' - خصم '+top.percent+'%</div>'}
  var h='',last='';
