@@ -108,7 +108,7 @@ function updateCb(){var bar=$('#cbBar');if(!bar)return;var n=S.cart.reduce(funct
  $('#cbLines').innerHTML=S.cart.map(function(i){var p=prod(i.id);if(!p)return '';var pc=offerPct(p),u=unitPrice(i),ot=optsTxt(i);return '<div class="cbl" data-key="'+cartKey(i)+'"><span class="cbn">'+i.qty+' × '+esc(p.name)+(ot?'<small class="op">'+ot+'</small>':'')+'</span><span class="cbp">'+(pc?'<s class="old">'+nf(u*i.qty)+'</s> '+nf(u*i.qty*(100-pc)/100)+' ج':money(u*i.qty))+'</span><span class="cbq"><button type="button" data-a="dec" aria-label="نقص">−</button><button type="button" data-a="inc" aria-label="زوّد">+</button><button type="button" data-a="del" aria-label="احذف">✕</button></span></div>'}).join('');
  requestAnimationFrame(function(){document.body.style.paddingBottom=(bar.offsetHeight+8)+'px'})}
 function prod(id){return S.products.filter(function(p){return p.id===id})[0]}
-function optsFor(p){return (S.opts||[]).filter(function(g){return g.cat==='*'||g.cat===p.cat})}
+function optsFor(p){return (S.opts||[]).filter(function(g){return g.product_id?g.product_id===p.id:(g.cat==='*'||g.cat===p.cat)})}
 function hasOpts(p){return optsFor(p).length>0}
 function keyOf(id,ids){return (ids&&ids.length)?id+':'+ids.slice().sort(function(a,b){return a-b}).join('-'):String(id)}
 function cartKey(i){return i.key||String(i.id)}
@@ -232,7 +232,7 @@ function renderOffers(){var l=$('#offerList'),has=S.offers.length>0;
  if(has){var top=S.offers.slice().sort(function(a,b){return b.percent-a.percent})[0];bd.innerHTML='<span>'+esc(top.title)+'</span><b>'+top.percent+'%</b><em>خصم</em>';bd.setAttribute('aria-label',top.title+' '+top.percent+'%');
   var unit=S.offers.map(function(o){return esc(o.title)+(o.body?': '+esc(o.body):': خصم '+o.percent+'%')}).join(' ✦ ')+' ✦ ';var rep=unit;while(rep.length<160)rep+=unit;
   $('#ribIn').innerHTML='<span>'+rep+'</span><span>'+rep+'</span><span>'+rep+'</span>'}}
-function renderTables(t){var s=$('#tables');if(!t||!t.length){s.hidden=true;return}s.hidden=false;var L={free:'فاضية',busy:'مشغولة',reserved:'محجوزة'};$('#tableList').innerHTML=t.map(function(x){return '<div class="tl '+x.status+'"><b>'+esc(x.label)+'</b><span>'+x.seats+' أفراد · '+L[x.status]+'</span></div>'}).join('')}
+function renderTables(t){S.tables=t||[];var sel=$('#coTable');if(sel){var L2={free:'',busy:' · مشغولة',reserved:' · محجوزة'};sel.innerHTML='<option value="">اختار طاولتك (اختياري)</option>'+S.tables.map(function(x){return '<option value="'+esc(x.label)+'">'+esc(x.label)+' ('+x.seats+' أفراد)'+(L2[x.status]||'')+'</option>'}).join('')}var s=$('#tables');if(!t||!t.length){s.hidden=true;return}s.hidden=false;var L={free:'فاضية',busy:'مشغولة',reserved:'محجوزة'};$('#tableList').innerHTML=t.map(function(x){return '<div class="tl '+x.status+'"><b>'+esc(x.label)+'</b><span>'+x.seats+' أفراد · '+L[x.status]+'</span></div>'}).join('')}
 function renderReviews(r){var l=$('#revList');if(!r||!r.length){l.innerHTML='';$('#revSummary').textContent='لسه مفيش تقييمات. كون أول واحد.';return}
  var avg=r.reduce(function(a,x){return a+x.rating},0)/r.length;$('#revSummary').textContent='متوسط التقييم '+avg.toFixed(1)+' من 5 ('+r.length+' تقييم)';
  l.innerHTML=r.map(function(x){return '<div class="rv"><span class="st">'+'★'.repeat(x.rating)+'☆'.repeat(5-x.rating)+'</span><b>'+esc(x.name)+'</b><small>'+esc(fmtDate(x.created_at))+'</small>'+(x.comment?'<p>'+esc(x.comment)+'</p>':'')+'</div>'}).join('')}
