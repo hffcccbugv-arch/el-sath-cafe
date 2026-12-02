@@ -582,14 +582,14 @@ html{color-scheme:dark}
 <form id="coForm" class="form" novalidate>
 <div class="fr"><label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr"></label></div>
 <fieldset class="seg"><legend>نوع الطلب</legend>
-<label><input type="radio" name="kind" value="dinein" checked><span>في الكافيه</span></label>
-<label><input type="radio" name="kind" value="pickup"><span>استلام</span></label><label id="dlvOpt" hidden><input type="radio" name="kind" value="delivery"><span>دليفري</span></label></fieldset>
-<label id="tableRow">رقم الطاولة (اختياري)<input name="table" maxlength="10" inputmode="numeric"></label>
+<label><input type="radio" name="kind" value="dinein" checked><span>☕ في الكافيه</span></label>
+<label><input type="radio" name="kind" value="pickup"><span>🥡 استلام</span></label><label id="dlvOpt" hidden><input type="radio" name="kind" value="delivery"><span>🛵 دليفري</span></label></fieldset>
+<label id="tableRow">رقم الطاولة (اختياري)<select name="table" id="coTable"><option value="">اختار طاولتك (اختياري)</option></select></label>
 <div id="dlvRow" hidden><p class="small">رسوم التوصيل ٣٥ جنيه. لو منطقتك أبعد، هنبلغك بالرسوم الزيادة على واتساب</p><label>العنوان بالتفصيل<input name="address" maxlength="200" placeholder="اسم الشارع، رقم العمارة، علامة مميزة"></label></div>
 <fieldset class="seg"><legend>الدفع</legend>
-<label><input type="radio" name="pay" value="cash" checked><span>كاش</span></label>
-<label><input type="radio" name="pay" value="wallet"><span>محفظة (كاش)</span></label>
-<label><input type="radio" name="pay" value="instapay"><span>إنستا باي</span></label></fieldset>
+<label><input type="radio" name="pay" value="cash" checked><span>💵 كاش</span></label>
+<label><input type="radio" name="pay" value="wallet"><span>👛 محفظة (كاش)</span></label>
+<label><input type="radio" name="pay" value="instapay"><span>⚡ إنستا باي</span></label></fieldset>
 <p class="small" id="payHint"></p>
 <label>ملاحظات (اختياري)<textarea name="notes" maxlength="300" rows="2" placeholder="سكر زيادة، من غير تلج..."></textarea></label>
 <label class="chk" id="redeemRow" hidden><input type="checkbox" id="redeem"> <span>استخدم مشروبي المجاني 🎁 (خصم 200 نقطة)</span></label><div class="sum" id="coSum"></div>
@@ -611,5 +611,5 @@ html{color-scheme:dark}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n.js?v=16"></script><script src="app.js?v=24"></script>
+<script src="i18n.js?v=16"></script><script src="app.js?v=25"></script>
 </body></html>
