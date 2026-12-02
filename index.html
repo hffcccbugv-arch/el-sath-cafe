@@ -420,13 +420,24 @@ footer .credits{display:block;margin-top:8px;font-size:12px;opacity:.65}
 footer .credits summary{cursor:pointer}
 footer .credits a{color:inherit}
 
+/* simple booking */
+.bkrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;text-align:start}
+.bklab{font-weight:700;font-size:15px;min-width:80px;color:var(--gold,#d8b169)}
+.chps{display:flex;gap:8px;flex-wrap:wrap}
+.chps .chip{cursor:pointer}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:38px;height:38px;border-radius:12px;border:1px solid var(--ln,#3a2f1d);background:#1d1712;color:#f0e6d2;font-size:20px;cursor:pointer}
+.step b{min-width:24px;text-align:center;font-size:18px}
+#bookDate,#bookTime{max-width:180px}
+#bookForm input[hidden]{display:none}
+
 </style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="stage"><img src="23-cup2.jpg" alt="" width="548" height="362"><div class="st"><i></i><i></i><i></i></div></div><div class="word"><b>السطح</b><span>EL SATH · ROOFTOP CAFÉ</span></div></div>
 <header class="top">
 <a class="brand" href="#top">السطح</a>
-<nav aria-label="القائمة"><a href="#menu">المنيو</a><a href="#offers" id="navOffers" hidden>العروض</a><a href="#book">احجز</a><a href="#reviews">آراء</a><a href="#loc">اللوكيشن</a><a href="#contact">التواصل</a></nav>
+<nav aria-label="القائمة"><a href="#top">الرئيسية</a><a href="#menu">المنيو</a><a href="#offers" id="navOffers" hidden>العروض</a><a href="#book">احجز</a><a href="#reviews">آراء</a><a href="#loc">اللوكيشن</a><a href="#contact">التواصل</a></nav>
 <div class="tools">
 <button class="ib" id="themeBtn" type="button" aria-label="تغيير الثيم (فاتح/غامق)" title="فاتح / غامق"><span aria-hidden="true">◐</span></button>
 <button class="ib" id="accBtn" type="button" aria-label="حسابي"><span aria-hidden="true">☺</span><em id="accName"></em></button>
@@ -482,7 +493,9 @@ footer .credits a{color:inherit}
 <p class="note">ابعت طلب الحجز وهيوصل للكافيه على طول. الحجز بيتأكد لما الكافيه يرد عليك.</p>
 <form id="bookForm" class="form" novalidate>
 <div class="fr"><label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr"></label></div>
-<div class="fr"><label>اليوم<input name="date" type="date" required></label><label>الساعة<input name="time" type="time" required></label><label>عدد الأفراد<input name="party" type="number" min="1" max="30" value="2" required></label></div>
+<div class="bkrow"><span class="bklab">عدد الأفراد</span><div class="step"><button type="button" data-d="-1" aria-label="أقل">−</button><b id="partyV">2</b><button type="button" data-d="1" aria-label="أكتر">+</button></div><input type="hidden" name="party" value="2"></div>
+<div class="bkrow"><span class="bklab">اليوم</span><div class="chps" id="dayChips"><button type="button" class="chip on" data-day="0">النهاردة</button><button type="button" class="chip" data-day="1">بكرة</button><button type="button" class="chip" data-day="x">يوم تاني</button></div><input name="date" type="date" id="bookDate" hidden></div>
+<div class="bkrow"><span class="bklab">الساعة</span><div class="chps" id="timeChips"><button type="button" class="chip" data-t="16:00">4 م</button><button type="button" class="chip" data-t="18:00">6 م</button><button type="button" class="chip on" data-t="20:00">8 م</button><button type="button" class="chip" data-t="22:00">10 م</button><button type="button" class="chip" data-t="x">وقت تاني</button></div><input name="time" type="time" id="bookTime" hidden value="20:00"></div>
 <label>ملاحظات (اختياري)<textarea name="notes" maxlength="300" rows="2"></textarea></label>
 <p class="err" id="bookErr" role="alert"></p>
 <button class="btn gold big" type="submit">ابعت طلب الحجز</button>
@@ -560,5 +573,5 @@ footer .credits a{color:inherit}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n.js?v=6"></script><script src="app.js?v=11"></script>
+<script src="i18n.js?v=7"></script><script src="app.js?v=12"></script>
 </body></html>
