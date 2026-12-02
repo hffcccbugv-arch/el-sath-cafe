@@ -94,7 +94,7 @@ html{color-scheme:dark}
 /* compact customer rows (Dec 2) */
 .crow{border:1px solid var(--ln);border-radius:10px;margin:5px 0;background:var(--card);overflow:hidden}
 .crl{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;flex-wrap:wrap}
-.crl b{font-size:14px}.crp{color:var(--mut);font-size:13px;margin-inline-start:auto}.crv{color:var(--gold);font-size:12px}
+.crl b{font-size:15px;font-weight:600}.crp2{font-size:18px;font-weight:700;color:var(--tx);letter-spacing:.4px}.crp{color:var(--mut);font-size:13px;margin-inline-start:auto}.crv{color:var(--gold);font-size:12px}.gdot{width:11px;height:11px;border-radius:50%;background:var(--grn,#4f9d6e);box-shadow:0 0 9px var(--grn,#4f9d6e);margin-inline-start:auto;flex:none}
 .mbg{font-size:11px;background:#d8b169;color:#241a0a!important;border-radius:999px;padding:1px 8px;font-weight:800}
 .mbg.act{background:#7bc47f;color:#0e2a10!important}.mbg.warn{background:#5a2b2b;color:#f3c1c1!important}
 .crx{padding:8px 12px;border-top:1px solid var(--ln)}
@@ -163,7 +163,8 @@ function gClick(e){var t=e.target,x;if(t.closest('a'))return;
  if(x=t.closest('[data-no]')){var p=x.dataset.no;gClear();return openNO(p)}
  if(x=t.closest('[data-regnew]'))return regCust(x.dataset.regnew,true);
  if(x=t.closest('[data-reg]'))return regCust(x.dataset.reg);
- if(x=t.closest('[data-open]')){var k=x.dataset.open;gClear();tab='cust';CSEL=k;render();window.scrollTo(0,0)}}
+ if(x=t.closest('[data-open]')){var k=x.dataset.open;gClear();tab='cust';CSEL=k;render();window.scrollTo(0,0)}
+ if(!t.closest('button')&&(x=t.closest('[data-cexp]'))){var k2=x.dataset.cexp;gClear();tab='cust';CSEL=k2;render();window.scrollTo(0,0)}}
 function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}
 function dayOf(d){return new Date(d).toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}
 var ofilter='active';
@@ -220,10 +221,8 @@ function allCust(){var map={},list=[];
 function custBy(k){return allCust().filter(function(c){return c.key===k})[0]}
 function histOf(k){return {orders:D.orders.filter(function(o){return pk(o.phone)===k}),books:D.books.filter(function(b){return pk(b.phone)===k})}}
 function warnOf(k){var h=histOf(k).orders,act=h.filter(function(o){return o.status==='new'||o.status==='preparing'||o.status==='ready'}).length,td=h.filter(function(o){return dayOf(o.created_at)===today()&&o.status!=='cancelled'}).length,w='';if(act)w+='<div class="warn">⚠ '+act+' طلب لسه متسلمش</div>';if(td)w+='<div class="warn">⚠ فيه طلب النهارده لنفس العميل</div>';return w}
-function cCard(c){var h=histOf(c.key),act=h.orders.filter(function(o){return o.status==='new'||o.status==='preparing'||o.status==='ready'}).length,td=h.orders.some(function(o){return dayOf(o.created_at)===today()&&o.status!=='cancelled'});
-var badge=act?'<span class="mbg act">طلب شغال</span>':(td?'<span class="mbg">طلب النهارده</span>':'');
-var open=CEXP===c.key;
-return '<div class="crow'+(open?' open':'')+'" data-cexp="'+c.key+'"><div class="crl"><b>'+esc(c.name||'بدون اسم')+'</b>'+badge+(c.reg?'':'<span class="mbg warn">غير مسجّل</span>')+'<span class="crp" dir="ltr">'+esc(c.phone)+'</span><span class="crv">'+(open?'▴':'▾')+'</span></div>'+(open?'<div class="crx">'+warnOf(c.key)+(c.addr1?'<small>📍 '+esc(c.addr1)+'</small>':'')+'<div class="row"><button class="btn s" data-open="'+c.key+'">التفاصيل</button><button class="btn g s" data-no="'+c.key+'">طلب جديد</button><a class="btn s" target="_blank" rel="noopener" href="'+wa(c.phone,'أهلاً '+(c.name||'')+'، من كافيه السطح')+'">واتساب</a>'+(c.reg?'':'<button class="btn r s" data-reg="'+c.key+'">تسجيل</button>')+'</div></div>':'')+'</div>'}
+function cCard(c){var h=histOf(c.key),td=h.orders.some(function(o){return dayOf(o.created_at)===today()&&o.status!=='cancelled'});
+ return '<div class="crow" data-cexp="'+c.key+'"><div class="crl"><span class="crp2" dir="ltr">'+esc(c.phone)+'</span><b>'+esc(c.name||'بدون اسم')+'</b>'+(td?'<span class="gdot" title="فيه طلب النهارده"></span>':'')+'</div></div>'}
 function ordLine(o){return '<div class="ol"><b>'+esc(o.code)+'</b> <span class="tag '+o.status+'">'+ST[o.status]+'</span> <small>'+fd(o.created_at)+' · '+KIND[o.kind]+' · '+num(o.total)+' ج</small><br><small>'+(o.items||[]).map(function(i){return '<bdi>'+i.qty+' × '+esc(i.name)+optsH(i)+'</bdi>'}).join('<small> · </small>')+'</small>'+(o.address?'<br><small>📍 '+esc(o.address)+'</small>':'')+'<div class="row"><button class="btn s" data-pr="'+o.id+'">إيصال</button>'+(o.status==='new'||o.status==='preparing'||o.status==='ready'?'<button class="btn g s" data-id="'+o.id+'" data-st="'+({new:'preparing',preparing:'ready',ready:'done'})[o.status]+'">'+({new:'ابدأ التحضير',preparing:'جاهز',ready:'تم التسليم'})[o.status]+'</button>':'')+'</div></div>'}
 function cDetail(c){var h=histOf(c.key),act=h.orders.filter(function(o){return o.status==='new'||o.status==='preparing'||o.status==='ready'}),past=h.orders.filter(function(o){return !(o.status==='new'||o.status==='preparing'||o.status==='ready')});
  return '<div class="box"><button class="btn s" data-back="1">← رجوع</button> <button class="btn g s" data-no="'+c.key+'">طلب / حجز جديد</button> '+(c.reg?'':'<button class="btn r s" data-reg="'+c.key+'">تسجيل العميل</button>')+warnOf(c.key)+'<h3 style="margin:8px 0">'+esc(c.name||'بدون اسم')+' '+(c.reg?'<span class="tag ready">مسجّل</span>':'<span class="tag new">⚠ غير مسجّل</span>')+'</h3>'+(c.reg?'<form id="cf" class="grid2" data-id="'+c.id+'"><label>الاسم<input name="name" value="'+esc(c.name)+'"></label><label>موبايل<input value="'+esc(c.phone)+'" dir="ltr" disabled></label><label>موبايل تاني<input name="phone2" dir="ltr" value="'+esc(c.phone2)+'"></label><label>عنوان 1<input name="addr1" value="'+esc(c.addr1)+'"></label><label>عنوان 2<input name="addr2" value="'+esc(c.addr2)+'"></label><label>ملاحظات<input name="notes" value="'+esc(c.notes)+'"></label><button class="btn g">حفظ</button></form>':'<p dir="ltr" style="text-align:right">'+esc(c.phone)+'</p><p class="sound">سجّل العميل علشان تحفظ عناوينه ورقم تاني.</p>')+'</div>'
@@ -250,7 +249,7 @@ function vCust(m){m.innerHTML='<div class="box"><b>العملاء - '+allCust().
   if(x=t.closest('[data-st]'))return setStatus('orders',x.dataset.id,x.dataset.st);
   if(x=t.closest('[data-pr]')){var o=D.orders.filter(function(z){return z.id===x.dataset.pr})[0];return printR(o)}
   if(x=t.closest('[data-open]')){CSEL=x.dataset.open;cRender();window.scrollTo(0,0)};
-  if(!t.closest('button')&&!t.closest('a')&&(x=t.closest('[data-cexp]'))){CEXP=CEXP===x.dataset.cexp?null:x.dataset.cexp;return cRender()}};
+  if(!t.closest('button')&&!t.closest('a')&&(x=t.closest('[data-cexp]'))){CSEL=x.dataset.cexp;cRender();window.scrollTo(0,0);return}};
  m.onsubmit=function(e){e.preventDefault();var f=e.target;if(f.id==='rf')return regSave(f);if(f.id!=='cf')return;var v={name:f.name.value.trim()||null,phone2:f.phone2.value.trim()||null,addr1:f.addr1.value.trim()||null,addr2:f.addr2.value.trim()||null,notes:f.notes.value.trim()||null};sb.from('customers').update(v).eq('id',f.dataset.id).then(function(r){if(r.error)alert('فشل: '+r.error.message);else alert('اتحفظ');loadAll()})};
  $('#csv').onclick=function(){var t='\ufeffname,phone,phone2,address1,address2,orders,total\n'+allCust().map(function(c){var h=histOf(c.key).orders.filter(function(o){return o.status!=='cancelled'});return [c.name,c.phone,c.phone2,c.addr1,c.addr2,h.length,h.reduce(function(a,o){return a+Number(o.total)},0)].map(function(x){x=String(x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='customers.csv';a.click()}}
 function regSave(f){var ph=nph(f.phone.value),nm=f.name.value.trim();if(!/^[0-9]{8,15}$/.test(ph))return $('#rfe').textContent='رقم غير صحيح';if(!nm)return $('#rfe').textContent='اكتب الاسم';
