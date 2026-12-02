@@ -578,7 +578,7 @@ small.op{display:block;color:var(--mut,#9c9484);font-size:12px;margin-top:2px}
 <label><input type="radio" name="kind" value="dinein" checked><span>في الكافيه</span></label>
 <label><input type="radio" name="kind" value="pickup"><span>استلام</span></label><label id="dlvOpt" hidden><input type="radio" name="kind" value="delivery"><span>دليفري</span></label></fieldset>
 <label id="tableRow">رقم الطاولة (اختياري)<input name="table" maxlength="10" inputmode="numeric"></label>
-<div id="dlvRow" hidden><label>منطقة التوصيل<select name="area" id="coArea"></select></label><label>العنوان بالتفصيل<input name="address" maxlength="200" placeholder="اسم الشارع، رقم العمارة، علامة مميزة"></label></div>
+<div id="dlvRow" hidden><fieldset class="seg"><legend>رسوم التوصيل</legend><span id="coFees"></span></fieldset><label>العنوان بالتفصيل<input name="address" maxlength="200" placeholder="اسم الشارع، رقم العمارة، علامة مميزة"></label></div>
 <fieldset class="seg"><legend>الدفع</legend>
 <label><input type="radio" name="pay" value="cash" checked><span>كاش</span></label>
 <label><input type="radio" name="pay" value="wallet"><span>محفظة (كاش)</span></label>
@@ -604,5 +604,5 @@ small.op{display:block;color:var(--mut,#9c9484);font-size:12px;margin-top:2px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="i18n.js?v=11"></script><script src="app.js?v=18"></script>
+<script src="i18n.js?v=12"></script><script src="app.js?v=19"></script>
 </body></html>
