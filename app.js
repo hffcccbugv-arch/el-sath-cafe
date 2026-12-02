@@ -72,7 +72,7 @@ function refreshSettings(){if(!sb)return;sb.from('settings').select('key,value')
  var sp=(r.data||[]).filter(function(x){return x.key==='daily_special'})[0],ns=sp?+sp.value||null:null;if(ns!==S.special){S.special=ns;renderMenu()}})}
 function fillFees(){var c=$('#coArea');if(c)c.innerHTML='<option value="">اختار منطقتك</option>'+(S.areas||[]).map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+' — توصيل '+nf(x.fee)+' ج</option>'}).join('');var d=$('#dlvOpt');if(d)d.hidden=!(S.areas||[]).length}
 function selArea(){var f=$('#coForm');if(!f||!f.kind||f.kind.value!=='delivery'||!f.area)return null;var v=f.area.value;return (S.areas||[]).filter(function(y){return String(y.id)===v})[0]||null}
-function selFee(){var a=selArea();return a?Number(a.fee):0}
+function selFee(){var f=$('#coForm');return (f&&f.kind&&f.kind.value==='delivery')?35:0}
 function liveOffers(d){var t=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});return (d||[]).filter(function(o){return !o.ends_on||o.ends_on>=t})}
 function refreshOffers(){if(!sb)return;sb.from('offers').select('id,title,body,percent,apply_to,ends_on').eq('active',true).is('code',null).then(function(r){if(r.error)return;var n=liveOffers(r.data);if(JSON.stringify(n)!==JSON.stringify(S.offers)){S.offers=n;renderOffers();renderMenu();renderCart()}})}
 setInterval(function(){refreshOffers();refreshSettings()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshOffers();refreshSettings()}});
@@ -182,9 +182,9 @@ $('#coForm').addEventListener('submit',function(e){e.preventDefault();var f=e.ta
  if(!S.cart.length){err.textContent='السلة فاضية';return}
  if(!sb){err.textContent='الطلب أونلاين مش متاح دلوقتي. كلمنا على واتساب.';return}
  var kind=f.kind.value,areaId=null,addr=null;
- if(kind==='delivery'){areaId=f.area.value;addr=(f.address.value||'').trim();if(!areaId){err.textContent='اختار منطقة التوصيل';return}if(addr.length<5){err.textContent='اكتب العنوان بالتفصيل';f.address.focus();return}}
+ if(kind==='delivery'){addr=(f.address.value||'').trim();if(addr.length<5){err.textContent='اكتب العنوان بالتفصيل';f.address.focus();return}}
  var btn=$('#coBtn');btn.disabled=true;btn.textContent='بنبعت الطلب...';
- sb.rpc('place_order',{p_name:name,p_phone:phone,p_kind:f.kind.value,p_table:f.table.value.trim()||null,p_notes:f.notes.value.trim()||null,p_pay:f.pay.value,p_items:S.cart.map(function(i){return {id:i.id,qty:i.qty,opts:i.optids||[]}}),p_coupon:S.coupon?S.coupon.code:null,p_area:areaId?+areaId:null,p_address:addr,p_fee:null,p_redeem:!!(canRedeem()&&$('#redeem')&&$('#redeem').checked)}).then(function(r){
+ sb.rpc('place_order',{p_name:name,p_phone:phone,p_kind:f.kind.value,p_table:f.table.value.trim()||null,p_notes:f.notes.value.trim()||null,p_pay:f.pay.value,p_items:S.cart.map(function(i){return {id:i.id,qty:i.qty,opts:i.optids||[]}}),p_coupon:S.coupon?S.coupon.code:null,p_area:null,p_address:addr,p_fee:null,p_redeem:!!(canRedeem()&&$('#redeem')&&$('#redeem').checked)}).then(function(r){
   btn.disabled=false;btn.textContent='تأكيد وإرسال الطلب';
   if(r.error){err.textContent=msg(r.error);return}
   try{localStorage.setItem('es_prof',JSON.stringify({name:name,phone:phone}));var h=JSON.parse(localStorage.getItem('es_hist')||'[]');h.unshift(r.data);localStorage.setItem('es_hist',JSON.stringify(h.slice(0,15)))}catch(x){}
