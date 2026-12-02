@@ -99,6 +99,11 @@ html{color-scheme:dark}
 .mbg.act{background:#7bc47f;color:#0e2a10!important}.mbg.warn{background:#5a2b2b;color:#f3c1c1!important}
 .crx{padding:8px 12px;border-top:1px solid var(--ln)}
 
+
+/* cashier sold-out (Dec 2) */
+.pit.oos{opacity:.5}
+.oosb2{background:#3a2f22;color:#c9b896;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700}
+
 </style></head><body>
 <div id="app"></div><div id="printarea"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="i18n.js?v=14"></script>
@@ -281,7 +286,7 @@ function noStep1(){var c=noCust(),h='<div class="nb"><div class="box"><label>ر�
 function noList(){var l=$('#npl');if(!l)return;var q=NO.q.trim().toLowerCase();
  var cats=[['all','الكل'],['hot','ساخن'],['cold','بارد'],['tea','شاي'],['food','أكلات']];
  $('#ncats').innerHTML=cats.map(function(c){return '<button type="button" data-c="'+c[0]+'" class="'+(NO.cat===c[0]?'on':'')+'">'+c[1]+'</button>'}).join('');
- l.innerHTML=D.products.filter(function(p){return p.active&&(NO.cat==='all'||p.cat===NO.cat)&&(!q||p.name.toLowerCase().indexOf(q)>-1)}).map(function(p){var pc=pctFor(p),q2=NO.cart[p.id]||0;return '<div class="pit '+(q2?'sel':'')+'"><div><b>'+esc(p.name)+'</b><div class="pp">'+(pc?'<s>'+num(p.price)+'</s> <span>'+num(p.price*(100-pc)/100)+'</span> <em>-'+pc+'%</em>':num(p.price))+' ج</div></div><div class="qt"><button type="button" data-p="'+p.id+'" data-d="-1">−</button><span>'+q2+'</span><button type="button" data-p="'+p.id+'" data-d="1">+</button></div></div>'}).join('')||'<p class="sound">مفيش أصناف.</p>'}
+ l.innerHTML=D.products.filter(function(p){return p.active&&(NO.cat==='all'||p.cat===NO.cat)&&(!q||p.name.toLowerCase().indexOf(q)>-1)}).map(function(p){var pc=pctFor(p),q2=NO.cart[p.id]||0,oos=p.available===false;return '<div class="pit '+(q2?'sel':'')+(oos?' oos':'')+'"><div><b>'+esc(p.name)+'</b>'+(oos?' <span class="oosb2">خلصان</span>':'')+'<div class="pp">'+(pc?'<s>'+num(p.price)+'</s> <span>'+num(p.price*(100-pc)/100)+'</span> <em>-'+pc+'%</em>':num(p.price))+' ج</div></div>'+(oos?'':'<div class="qt"><button type="button" data-p="'+p.id+'" data-d="-1">−</button><span>'+q2+'</span><button type="button" data-p="'+p.id+'" data-d="1">+</button></div>')+'</div>'}).join('')||'<p class="sound">مفيش أصناف.</p>'}
 function noStep2(){return '<div class="nb"><div class="sum2">'+esc(NO.name)+' · <span dir="ltr">'+esc(nph(NO.phone))+'</span> · '+KIND[NO.orderKind]+(NO.tableNo?' · طاولة '+esc(NO.tableNo):'')+(NO.addrFinal?'<br>📍 '+esc(NO.addrFinal):'')+'</div><input id="nSearch" type="search" placeholder="دوّر على صنف" value="'+esc(NO.q)+'"><div id="ncats" class="chips"></div><div id="npl" class="plist"></div></div><div class="bar" id="nbar"></div>'}
 function noBar(){var b=$('#nbar');if(!b)return;var t=noTotals();
  b.innerHTML='<div class="blines">'+(t.lines.map(function(l){var pc=pctFor(l.p);return '<div class="bl"><span>'+l.q+' × '+esc(l.p.name)+'</span><span>'+(pc?'<s>'+num(l.p.price*l.q)+'</s> '+num(l.p.price*l.q*(100-pc)/100):num(l.p.price*l.q))+'</span></div>'}).join('')||'<small class="sound">السلة فاضية، اختار أصناف.</small>')+'</div><div class="btot"><span>المجموع '+num(t.sub)+(t.disc?' · خصم ('+esc(t.lab)+') -'+num(t.disc):'')+'</span><b>'+num(t.total)+' ج</b></div><div class="grid2"><input id="nNote2" placeholder="ملاحظات الطلب" value="'+esc(NO.notes)+'"><select id="nPay"><option value="cash">كاش</option><option value="visa">فيزا</option><option value="wallet">محفظة</option><option value="instapay">إنستا باي</option></select></div><p class="err">'+esc(NO.err)+'</p><div class="row"><button class="btn s" id="nBack">← رجوع</button><button class="btn g" style="flex:1" id="nSub" '+(!t.count||NO.busy?'disabled':'')+'>تأكيد الطلب ('+t.count+')</button></div>';
