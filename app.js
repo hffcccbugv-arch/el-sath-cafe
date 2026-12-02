@@ -190,7 +190,7 @@ $('#coForm').addEventListener('submit',function(e){e.preventDefault();var f=e.ta
   S.cart=[];S.coupon=null;saveCart();renderCart();renderMenu();if(S.prof&&r.data&&r.data.total!==undefined)S.prof.points=Math.max(0,(S.prof.points||0)-((r.data.coupon||'').indexOf('LOYALTY200')>-1?200:0)+Math.floor(Number(r.data.total)/10));showReceipt(r.data)}).catch(function(x){btn.disabled=false;btn.textContent='تأكيد وإرسال الطلب';err.textContent=msg(x)})});
 
 /* receipt */
-var KIND={dinein:'في الكافيه',pickup:'استلام',delivery:'دليفري'},PAY={cash:'كاش',wallet:'محفظة كاش',instapay:'إنستا باي'};
+var KIND={dinein:'في الكافيه',pickup:'استلام',delivery:'دليفري'},PAY={cash:'كاش',wallet:'محفظة كاش',instapay:'إنستا باي',visa:'فيزا'};
 function etaTxt(o){if(o.status==='done'||o.status==='cancelled'||o.status==='ready')return '';return o.kind==='delivery'?'الوقت التقريبي للتوصيل: ٣٠-٤٥ دقيقة':'الوقت التقريبي: حوالي ١٠-١٥ دقيقة'}
 function fmtDate(d){try{return new Date(d).toLocaleString((window.i18nLoc?window.i18nLoc():'ar-EG'),{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'})}catch(e){return d}}
 function receiptHTML(o){var h='<div class="rcpt"><h4>السطح · El Sath</h4><div class="c">Rooftop Café</div><hr><div class="code">'+esc(o.code)+'</div><div class="c">'+esc(fmtDate(o.created_at))+'</div><hr>'+
