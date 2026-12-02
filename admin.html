@@ -94,10 +94,11 @@ var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var ST={new:'جديد',preparing:'بيتحضّر',ready:'جاهز',done:'تم',cancelled:'ملغي',confirmed:'مؤكد'},KIND={dinein:'في الكافيه',pickup:'استلام',delivery:'دليفري'},PAY={cash:'كاش',wallet:'محفظة',instapay:'إنستا باي',visa:'فيزا'};
 var CATN={hot:'ساخن',cold:'بارد',tea:'شاي',food:'أكلات'};
-var D={orders:[],books:[],products:[],offers:[],tables:[],reviews:[],profiles:[],customers:[],settings:[],fees:[],expenses:[],shifts:[],inv:[],staff:[],areas:[]},tab='orders',seen=null,sound=true,ac=null,user=null,timer=null,chan=null;
+var D={orders:[],books:[],products:[],offers:[],tables:[],reviews:[],profiles:[],customers:[],settings:[],fees:[],expenses:[],shifts:[],inv:[],staff:[],areas:[]},tab='orders',seen=null,acked={},sound=true,ac=null,user=null,timer=null,chan=null;
 function fd(d){try{return new Date(d).toLocaleString((window.i18nLoc?window.i18nLoc():'ar-EG'),{dateStyle:'short',timeStyle:'short',timeZone:'Africa/Cairo'})}catch(e){return d}}
 function num(n){n=Number(n)||0;return Math.round(n*100)%100?n.toFixed(2):String(Math.round(n))}
 function wa(p,t){p=String(p).replace(/\D/g,'');if(p.indexOf('0')===0)p='20'+p.slice(1);return 'https://wa.me/'+p+(t?'?text='+encodeURIComponent(t):'')}
+function sndBar(){var b=document.getElementById('sndBar');if(!b)return;b.style.display=(sound&&ac&&ac.state==='suspended')?'block':'none'}
 function beep(){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(t,i){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i%2?660:880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.22);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.24)})}catch(e){}}
 function loginView(m){$('#app').innerHTML='<form class="login" id="lf"><h1>إدارة السطح</h1><label>الإيميل<input name="e" type="email" dir="ltr" autocomplete="username" required></label><label>الباسورد<input name="p" type="password" dir="ltr" autocomplete="current-password" required></label><p class="err" id="le">'+esc(m||'')+'</p><button class="btn g" type="submit">دخول</button></form>';
  $('#lf').onsubmit=function(e){e.preventDefault();var f=e.target;sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value}).then(function(r){if(r.error)$('#le').textContent='الإيميل أو الباسورد غلط';else init()})}}
@@ -106,6 +107,9 @@ function start(){
  $('#app').innerHTML='<header><h1>لوحة إدارة السطح</h1><label class="sound"><input type="checkbox" id="snd" checked style="width:auto"> صوت التنبيه</label><label class="sound"><input type="checkbox" id="openTgl" checked style="width:auto"> الكافيه مفتوح</label><button class="btn s" id="tst">جرّب الصوت</button><a class="btn s" href="./" target="_blank">الموقع</a><button class="btn s" id="out">خروج</button></header><div class="gs"><input id="gq" type="search" dir="ltr" placeholder="ابحث برقم الموبايل أو الاسم" autocomplete="off"><div id="gres" class="cards"></div></div><nav id="nav"></nav><main id="main"></main>';
  $('#snd').onchange=function(){sound=this.checked};$('#openTgl').onchange=function(){var v=this.checked;sb.from('settings').upsert({key:'open',value:v?'true':'false'}).then(function(r){if(r.error)alert('فشل حفظ الحالة')})};$('#gq').oninput=gRender;$('#gres').onclick=gClick;
 $('#tst').onclick=beep;$('#out').onclick=function(){sb.auth.signOut().then(function(){location.reload()})};
+ try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ var sb2=document.createElement('button');sb2.id='sndBar';sb2.className='btn g';sb2.style.cssText='position:fixed;bottom:14px;left:14px;z-index:9999;display:none';sb2.textContent='🔔 فعّل صوت التنبيهات';sb2.onclick=function(){if(ac&&ac.state==='suspended')ac.resume();beep();sndBar()};document.body.appendChild(sb2);sndBar();
+ setInterval(function(){sndBar();if(!sound)return;var pend=D.orders.filter(function(o){return o.status==='new'&&!acked[o.id]}).length+D.books.filter(function(b){return b.status==='new'&&!acked['b'+b.id]}).length;if(pend>0)beep()},12000);
  $('#nav').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
  loadAll(true);timer=setInterval(function(){loadAll()},15000);
  chan=sb.channel('adm').on('postgres_changes',{event:'*',schema:'public',table:'orders'},function(){loadAll()}).on('postgres_changes',{event:'*',schema:'public',table:'bookings'},function(){loadAll()}).subscribe();
@@ -126,7 +130,9 @@ function render(){updTitle();gRender();
  var T=[['orders','الطلبات',newCount()],['books','الحجوزات',D.books.filter(function(b){return b.status==='new'}).length],['menu','المنيو والأسعار'],['offers','العروض والكوبونات'],['areas','الدليفري'],['opts','الإضافات'],['tables','الطاولات'],['reviews','التقييمات'],['cust','العملاء'],['drawer','الخزنة'],['inv','المخزون',lowCount()],['staff','الموظفين'],['rep','التقارير']];
  $('#nav').innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>'}).join('');
  var m=$('#main');if(m.contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&tab!=='orders'&&tab!=='books'&&tab!=='cust')return;
- ({orders:vOrders,books:vBooks,menu:vMenu,offers:vOffers,areas:vAreas,opts:vOpts,tables:vTables,reviews:vReviews,cust:vCust,drawer:vDrawer,inv:vInv,staff:vStaff,rep:vRep})[tab](m)}
+ ({orders:vOrders,books:vBooks,menu:vMenu,offers:vOffers,areas:vAreas,opts:vOpts,tables:vTables,reviews:vReviews,cust:vCust,drawer:vDrawer,inv:vInv,staff:vStaff,rep:vRep})[tab](m);
+ if(tab==='orders')D.orders.forEach(function(o){if(o.status==='new')acked[o.id]=1});
+ if(tab==='books')D.books.forEach(function(b){if(b.status==='new')acked['b'+b.id]=1})}
 function gClear(){var q=$('#gq');if(q)q.value='';var r=$('#gres');if(r)r.innerHTML=''}
 function gHTML(q){q=q.trim();if(!q)return '';var d=q.replace(/\D/g,''),isNum=d.length>=3&&/^[\d\s+\-()]+$/.test(q),all=allCust(),list;
  if(isNum)list=all.filter(function(c){return c.key.indexOf(d.slice(-10))>-1||pk(c.phone2).indexOf(d.slice(-10))>-1||d.length<10&&nph(c.phone).indexOf(d)>-1});else list=all.filter(function(c){return (c.name||'').toLowerCase().indexOf(q.toLowerCase())>-1});
