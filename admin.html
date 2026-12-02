@@ -232,7 +232,7 @@ function offActive(){var t=today();return D.offers.filter(function(o){return o.a
 function pctFor(p){var b=0;offActive().forEach(function(o){if(o.apply_to==='all'||(p.cat!=='food'&&p.discountable))b=Math.max(b,o.percent)});return b}
 function noTotals(){var sub=0,base=0,lines=[];D.products.forEach(function(p){var q=NO.cart[p.id]||0;if(!q||!p.active)return;lines.push({p:p,q:q});sub+=p.price*q;if(p.cat!=='food'&&p.discountable)base+=p.price*q});
  var best=0,lab='';offActive().forEach(function(o){var d=Math.round((o.apply_to==='all'?sub:base)*o.percent)/100;if(d>best){best=d;lab=o.title+' '+o.percent+'%'}});return {sub:sub,disc:best,lab:lab,total:sub-best,lines:lines,count:lines.reduce(function(a,l){return a+l.q},0)}}
-function openNO(phone){var c=phone?custBy(pk(phone)):null;NO={step:1,phone:c?c.phone:(phone||''),name:c?c.name:'',kind:'delivery',addrSel:'a1',addr:'',date:today(),time:'',party:2,notes:'',pay:'cash',cart:{},cat:'all',q:'',err:'',busy:false,res:null,orderKind:'delivery',addrFinal:''};
+function openNO(phone){var c=phone?custBy(pk(phone)):null;NO={step:1,phone:c?c.phone:(phone||''),name:c?c.name:'',kind:'delivery',addrSel:'a1',addr:'',date:today(),time:'',party:2,notes:'',pay:'cash',cart:{},cat:'all',q:'',err:'',busy:false,res:null,orderKind:'delivery',addrFinal:'',feeId:null};
  if(!$('#nom')){var d=document.createElement('div');d.id='nom';d.className='nom';document.body.appendChild(d)}document.body.style.overflow='hidden';noRender()}
 function noClose(){var e=$('#nom');if(e)e.remove();document.body.style.overflow='';NO=null;loadAll()}
 function noCust(){return NO.phone?custBy(pk(NO.phone)):null}
@@ -245,7 +245,9 @@ function noStep1(){var c=noCust(),h='<div class="nb"><div class="box"><label>ر�
  if(NO.kind==='delivery'){var opts='';if(c&&c.addr1)opts+='<label class="rd"><input type="radio" name="as" value="a1" '+(NO.addrSel==='a1'?'checked':'')+'> عنوان 1: '+esc(c.addr1)+'</label>';if(c&&c.addr2)opts+='<label class="rd"><input type="radio" name="as" value="a2" '+(NO.addrSel==='a2'?'checked':'')+'> عنوان 2: '+esc(c.addr2)+'</label>';
   var hasSaved=opts!=='';if(!hasSaved)NO.addrSel='new';else opts+='<label class="rd"><input type="radio" name="as" value="new" '+(NO.addrSel==='new'?'checked':'')+'> عنوان جديد</label>';
   if(hasSaved&&NO.addrSel!=='new'&&!(NO.addrSel==='a1'&&c.addr1)&&!(NO.addrSel==='a2'&&c.addr2))NO.addrSel=c.addr1?'a1':'a2';
-  h+='<b>عنوان التوصيل</b>'+opts+(NO.addrSel==='new'?'<textarea id="nAddr" rows="2" placeholder="اكتب العنوان بالتفصيل">'+esc(NO.addr)+'</textarea>':'')}
+  h+='<b>عنوان التوصيل</b>'+opts+(NO.addrSel==='new'?'<textarea id="nAddr" rows="2" placeholder="اكتب العنوان بالتفصيل">'+esc(NO.addr)+'</textarea>':'')
+  var fa=D.fees.filter(function(f){return f.active});if(!NO.feeId||!fa.some(function(f){return f.id===NO.feeId}))NO.feeId=fa.length?fa[0].id:null;
+  h+='<b>رسوم التوصيل</b><div class="seg">'+ (fa.map(function(f){return '<button type="button" data-fee="'+f.id+'" class="'+(NO.feeId===f.id?'on':'')+'">'+f.amount+' ج</button>'}).join('')||'<small class="err">مفيش رسوم متاحة - ضيفها من تاب الدليفري</small>')+'</div>'}
  else h+='<div class="grid2"><label>اليوم<input id="nDate" type="date" value="'+esc(NO.date)+'" min="'+today()+'"></label><label>الساعة<input id="nTime" type="time" value="'+esc(NO.time)+'"></label><label>عدد الأفراد<input id="nParty" type="number" min="1" max="30" value="'+NO.party+'"></label></div><label>ملاحظات<input id="nNotes" value="'+esc(NO.notes)+'"></label>';
  return h+'<p class="err">'+esc(NO.err)+'</p><button class="btn g" id="nGo" '+(NO.busy?'disabled':'')+'>تأكيد</button></div></div>'}
 function noList(){var l=$('#npl');if(!l)return;var q=NO.q.trim().toLowerCase();
@@ -264,7 +266,8 @@ function noBind(){var e=$('#nom');
  if(NO.step===1){
   $('#nPhone').onchange=function(){NO.phone=this.value.trim();var c=noCust();if(c&&!NO.name)NO.name=c.name;NO.addrSel=c&&c.addr1?'a1':'new';noRender()};
   $('#nName').oninput=function(){NO.name=this.value};
-  e.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){NO.kind=b.dataset.k;NO.err='';noRender()}});
+  e.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){NO.kind=b.dataset.k;NO.err='';noRender()}});
+  e.querySelectorAll('[data-fee]').forEach(function(b){b.onclick=function(){NO.feeId=+b.dataset.fee;NO.err='';noRender()}});
   e.querySelectorAll('input[name=as]').forEach(function(r){r.onchange=function(){NO.addrSel=r.value;noRender()}});
   var ad=$('#nAddr');if(ad)ad.oninput=function(){NO.addr=this.value};
   var d=$('#nDate');if(d){d.onchange=function(){NO.date=this.value};$('#nTime').onchange=function(){NO.time=this.value};$('#nParty').oninput=function(){NO.party=+this.value||2};$('#nNotes').oninput=function(){NO.notes=this.value}}
@@ -278,7 +281,7 @@ function noBind(){var e=$('#nom');
 function noBind2(){var b=$('#nBack');if(b)b.onclick=function(){NO.step=1;NO.err='';noRender()};var s=$('#nSub');if(s)s.onclick=noSubmit;var n=$('#nNote2');if(n)n.oninput=function(){NO.notes=this.value};var p=$('#nPay');if(p)p.onchange=function(){NO.pay=this.value}}
 function noConfirm(){var ph=nph(NO.phone),c=noCust();NO.err='';
  if(!/^[0-9]{8,15}$/.test(ph))NO.err='اكتب رقم موبايل صحيح';else if(!NO.name.trim())NO.err='اكتب الاسم';
- if(!NO.err&&NO.kind==='delivery'){var a=NO.addrSel==='a1'&&c?c.addr1:NO.addrSel==='a2'&&c?c.addr2:NO.addr;a=(a||'').trim();if(!a)NO.err='اكتب عنوان التوصيل';else{NO.addrFinal=a;NO.orderKind='delivery'}}
+ if(!NO.err&&NO.kind==='delivery'){var a=NO.addrSel==='a1'&&c?c.addr1:NO.addrSel==='a2'&&c?c.addr2:NO.addr;a=(a||'').trim();if(!a)NO.err='اكتب عنوان التوصيل';else if(!NO.feeId)NO.err='اختار رسوم التوصيل';else{NO.addrFinal=a;NO.orderKind='delivery'}}
  if(!NO.err&&NO.kind==='booking'){if(!NO.date||NO.date<today())NO.err='اختار يوم صحيح';else if(!NO.time)NO.err='اختار الساعة'}
  if(NO.err)return noRender();
  NO.phone=ph;
@@ -286,7 +289,7 @@ function noConfirm(){var ph=nph(NO.phone),c=noCust();NO.err='';
  NO.busy=true;noRender();
  sb.rpc('place_booking',{p_name:NO.name.trim(),p_phone:ph,p_date:NO.date,p_time:NO.time,p_party:NO.party,p_notes:NO.notes.trim()||null}).then(function(r){NO.busy=false;if(r.error){NO.err='فشل: '+r.error.message;return noRender()}NO.res={kind:'booking',rec:r.data};NO.step=3;noRender()})}
 function noSubmit(){var t=noTotals();if(!t.count)return;NO.busy=true;NO.err='';noBar();
- sb.rpc('place_order',{p_name:NO.name.trim(),p_phone:NO.phone,p_kind:NO.orderKind,p_table:null,p_notes:(NO.notes||'').trim()||null,p_pay:NO.pay,p_items:t.lines.map(function(l){return {id:l.p.id,qty:l.q}}),p_coupon:null,p_address:NO.orderKind==='delivery'?NO.addrFinal:null}).then(function(r){NO.busy=false;if(r.error){NO.err='فشل: '+r.error.message;return noBar(),noBind2()}NO.res={kind:'order',rec:r.data};NO.step=3;noRender()})}
+ sb.rpc('place_order',{p_name:NO.name.trim(),p_phone:NO.phone,p_kind:NO.orderKind,p_table:null,p_notes:(NO.notes||'').trim()||null,p_pay:NO.pay,p_items:t.lines.map(function(l){return {id:l.p.id,qty:l.q}}),p_coupon:null,p_address:NO.orderKind==='delivery'?NO.addrFinal:null,p_fee:NO.orderKind==='delivery'?NO.feeId:null}).then(function(r){NO.busy=false;if(r.error){NO.err='فشل: '+r.error.message;return noBar(),noBind2()}NO.res={kind:'order',rec:r.data};NO.step=3;noRender()})}
 function vRep(m){var days={},items={};D.orders.forEach(function(o){if(o.status==='cancelled')return;var d=dayOf(o.created_at);var x=days[d]||(days[d]={n:0,s:0});x.n++;x.s+=Number(o.total);(o.items||[]).forEach(function(i){items[i.name]=(items[i.name]||0)+i.qty})});
  var ds=Object.keys(days).sort().reverse().slice(0,30),its=Object.keys(items).sort(function(a,b){return items[b]-items[a]}).slice(0,10);
  m.innerHTML='<div class="box"><b>المبيعات اليومية</b><table><tr><th>اليوم</th><th>طلبات</th><th>المبيعات</th></tr>'+(ds.map(function(d){return '<tr><td>'+d+'</td><td>'+days[d].n+'</td><td>'+num(days[d].s)+' ج</td></tr>'}).join('')||'<tr><td colspan="3">لسه مفيش بيانات.</td></tr>')+'</table></div><div class="box"><b>الأكتر طلباً</b><table>'+its.map(function(n){return '<tr><td>'+esc(n)+'</td><td>'+items[n]+'</td></tr>'}).join('')+'</table></div>'}
